@@ -1,0 +1,155 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_coursearchitect/drawer
+
+    Drawer with the tabs Blueprint Builder, Moodle AI Draft and Health Audit.
+
+    Context variables required for this template:
+    * courseid - id of the course
+    * contextid - id of the course context
+    * showai - whether the tab for AI drafts is shown
+    * canaudit - whether the tab for the audit is shown
+    * undo - the last operation if it can be undone
+
+    Example context (json):
+    {
+        "courseid": 2,
+        "contextid": 10,
+        "maxweeks": 52,
+        "maxbytes": 2097152,
+        "patterns": [{"key": "flipped", "name": "Flipped classroom", "description": "Preparation before class."}],
+        "canshare": true,
+        "cansharesite": false,
+        "completionoff": false,
+        "showai": true,
+        "ai": {
+            "available": true,
+            "notice": "",
+            "needspolicy": false,
+            "policy": "<p>Policy</p>",
+            "syllabuslimit": 20000
+        },
+        "canaudit": true,
+        "undo": {"logid": 5, "summary": "25/12/26, 10:00: 1 section, 4 activities"}
+    }
+}}
+<div
+    class="lca-drawer d-print-none"
+    id="lca-drawer"
+    role="dialog"
+    aria-labelledby="lca-title"
+    data-region="lca-drawer"
+    data-courseid="{{courseid}}"
+    data-contextid="{{contextid}}"
+    data-maxbytes="{{maxbytes}}"
+    hidden
+>
+    <div class="lca-header">
+        <h2 class="lca-title" id="lca-title" tabindex="-1">
+            {{#pix}}monologo, local_coursearchitect{{/pix}}
+            {{#str}}pluginname, local_coursearchitect{{/str}}
+        </h2>
+        <button type="button" class="btn btn-icon lca-close" data-action="lca-close" title="{{#str}}closedrawer, core{{/str}}">
+            <span aria-hidden="true">&times;</span>
+            <span class="lca-sr">{{#str}}closedrawer, core{{/str}}</span>
+        </button>
+    </div>
+    <div class="lca-body" data-region="lca-body">
+        <div class="nav nav-pills lca-tabs" role="tablist" aria-label="{{#str}}pluginname, local_coursearchitect{{/str}}">
+            <button type="button" class="nav-link active" role="tab" id="lca-tab-blueprint" data-tab="blueprint"
+                aria-controls="lca-panel-blueprint" aria-selected="true">{{#str}}tab_blueprint, local_coursearchitect{{/str}}</button>
+            {{#showai}}
+            <button type="button" class="nav-link" role="tab" id="lca-tab-ai" data-tab="ai" tabindex="-1"
+                aria-controls="lca-panel-ai" aria-selected="false">{{#str}}tab_ai, local_coursearchitect{{/str}}</button>
+            {{/showai}}
+            {{#canaudit}}
+            <button type="button" class="nav-link" role="tab" id="lca-tab-audit" data-tab="audit" tabindex="-1"
+                aria-controls="lca-panel-audit" aria-selected="false">{{#str}}tab_audit, local_coursearchitect{{/str}}</button>
+            {{/canaudit}}
+        </div>
+        <div class="lca-sr" role="status" aria-live="polite" data-region="lca-status"></div>
+        <div data-region="lca-alert"></div>
+        {{#undo}}
+        <div class="lca-notice" data-region="lca-undo">
+            <span><strong>{{#str}}lastscaffold, local_coursearchitect{{/str}}</strong> {{summary}}</span>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-action="lca-undo" data-logid="{{logid}}">
+                {{#str}}undo, local_coursearchitect{{/str}}
+            </button>
+        </div>
+        {{/undo}}
+        <div role="tabpanel" id="lca-panel-blueprint" aria-labelledby="lca-tab-blueprint" data-panel="blueprint">
+            {{> local_coursearchitect/tab_blueprint}}
+        </div>
+        {{#showai}}
+        <div role="tabpanel" id="lca-panel-ai" aria-labelledby="lca-tab-ai" data-panel="ai" hidden>
+            {{> local_coursearchitect/tab_ai_draft}}
+        </div>
+        {{/showai}}
+        {{#canaudit}}
+        <div role="tabpanel" id="lca-panel-audit" aria-labelledby="lca-tab-audit" data-panel="audit" hidden>
+            {{> local_coursearchitect/tab_health_audit}}
+        </div>
+        {{/canaudit}}
+        <div class="lca-preview" data-region="lca-preview" hidden>
+            <h3 class="lca-subtitle" id="lca-preview-title" tabindex="-1">{{#str}}previewtitle, local_coursearchitect{{/str}}</h3>
+            <div data-region="lca-tree"></div>
+            <div class="lca-options">
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="lca-hidden" data-option="hidden" checked>
+                    <label class="form-check-label" for="lca-hidden">{{#str}}option_hidden, local_coursearchitect{{/str}}</label>
+                </div>
+                <div class="form-check" data-region="lca-linkquestions" hidden>
+                    <input type="checkbox" class="form-check-input" id="lca-link" data-option="linkquestions" checked>
+                    <label class="form-check-label" for="lca-link">{{#str}}option_link, local_coursearchitect{{/str}}</label>
+                </div>
+            </div>
+            <details class="lca-group">
+                <summary>{{#str}}savetolibrary, local_coursearchitect{{/str}}</summary>
+                <div class="lca-group-body">
+                    <label for="lca-save-name">{{#str}}blueprintname, local_coursearchitect{{/str}}</label>
+                    <input type="text" class="form-control" id="lca-save-name" maxlength="255" data-region="lca-save-name">
+                    <label for="lca-save-scope">{{#str}}scope, local_coursearchitect{{/str}}</label>
+                    <select class="form-select" id="lca-save-scope" data-region="lca-save-scope">
+                        <option value="own">{{#str}}scope_own, local_coursearchitect{{/str}}</option>
+                        {{#canshare}}<option value="category">{{#str}}scope_category, local_coursearchitect{{/str}}</option>{{/canshare}}
+                        {{#cansharesite}}<option value="site">{{#str}}scope_site, local_coursearchitect{{/str}}</option>{{/cansharesite}}
+                    </select>
+                    <button type="button" class="btn btn-secondary" data-action="lca-save">
+                        {{#str}}saveblueprint, local_coursearchitect{{/str}}
+                    </button>
+                </div>
+            </details>
+        </div>
+    </div>
+    <div class="lca-footer" data-region="lca-footer" hidden>
+        <div class="lca-buttons">
+            <button type="button" class="btn btn-primary" data-action="lca-scaffold">
+                {{#str}}scaffoldselected, local_coursearchitect{{/str}}
+            </button>
+            <button type="button" class="btn btn-outline-secondary" data-action="lca-download">
+                {{#str}}downloadjson, local_coursearchitect{{/str}}
+            </button>
+        </div>
+        <p class="lca-counts" data-region="lca-counts" aria-live="polite"></p>
+    </div>
+</div>
+{{#js}}
+require(['local_coursearchitect/architect_drawer'], function(drawer) {
+    drawer.init();
+});
+{{/js}}

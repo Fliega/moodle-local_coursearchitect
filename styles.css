@@ -1,0 +1,502 @@
+/* Button in the header of the course page. */
+.lca-trigger .icon {
+    width: 20px;
+    height: 20px;
+    margin: 0 4px 0 0;
+}
+
+/* The drawer stands beside the course and does not depend on the drawers of the theme. */
+.lca-drawer {
+    position: fixed;
+    top: var(--lca-top, 60px);
+    right: 0;
+    bottom: 0;
+    z-index: 1030;
+    display: flex;
+    flex-direction: column;
+    width: 460px;
+    max-width: 100vw;
+    color: var(--bs-body-color, #1d2125);
+    background-color: var(--bs-body-bg, #fff);
+    border-left: 1px solid var(--bs-border-color, #dee2e6);
+    box-shadow: -2px 0 12px rgba(0, 0, 0, 0.12);
+}
+
+.lca-drawer[hidden],
+.lca-drawer [hidden] {
+    display: none;
+}
+
+/* Open menus of the page stay in front of the drawer. */
+body:has(.dropdown-menu.show) .lca-drawer {
+    z-index: 999;
+}
+
+/* The question before an undo is shown above the drawer by its own z-index, the page moves aside on wide screens. */
+@media (min-width: 1200px) {
+    body.lca-open #page,
+    body.lca-open #page.drawers.drag-container {
+        padding-right: 460px;
+    }
+}
+
+.lca-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+}
+
+.lca-title {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.lca-title .icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* The icon is a dark image, which would disappear on a dark page. */
+[data-bs-theme="dark"] .lca-trigger .icon,
+[data-bs-theme="dark"] .lca-title .icon {
+    filter: invert(1);
+}
+
+.lca-close {
+    min-width: 36px;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.lca-body {
+    flex: 1 1 auto;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.lca-footer {
+    padding: 12px 16px;
+    background-color: var(--bs-body-bg, #fff);
+    border-top: 1px solid var(--bs-border-color, #dee2e6);
+}
+
+.lca-counts {
+    margin: 8px 0 0;
+    font-size: 0.875rem;
+}
+
+.lca-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.lca-tabs {
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 16px;
+    background-color: var(--bs-secondary-bg, #e9ecef);
+    border-radius: 8px;
+}
+
+.lca-tabs .nav-link {
+    flex: 1 1 auto;
+    padding: 8px 6px;
+    font-size: 0.9rem;
+    color: var(--bs-body-color, #1d2125);
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+}
+
+.lca-tabs .nav-link.active {
+    font-weight: 600;
+    color: var(--bs-body-color, #1d2125);
+    background-color: var(--bs-body-bg, #fff);
+    box-shadow: 0 0 0 2px var(--bs-primary, #0f6cbf);
+}
+
+.lca-drawer label {
+    margin: 0;
+}
+
+.lca-drawer textarea,
+.lca-drawer select,
+.lca-drawer input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+}
+
+.lca-drawer .lca-number {
+    width: 90px;
+}
+
+.lca-drawer .lca-code {
+    font-family: monospace;
+    font-size: 0.85rem;
+}
+
+.lca-group {
+    margin-bottom: 8px;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 8px;
+}
+
+.lca-group > summary {
+    padding: 10px 12px;
+    font-weight: 600;
+}
+
+.lca-group-body {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+    padding: 4px 12px 12px;
+}
+
+.lca-group-body p {
+    margin: 0;
+}
+
+.lca-patterns {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
+.lca-pattern {
+    position: relative;
+    padding: 10px 12px 10px 36px;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 8px;
+}
+
+.lca-pattern .form-check-input {
+    position: absolute;
+    left: 12px;
+    margin: 4px 0 0;
+}
+
+.lca-pattern label {
+    display: block;
+}
+
+.lca-pattern span {
+    display: block;
+    font-size: 0.875rem;
+}
+
+.lca-subtitle,
+.lca-artefacts legend {
+    display: block;
+    margin: 16px 0 8px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.lca-artefacts {
+    margin-bottom: 8px;
+}
+
+.lca-drawer .form-check {
+    min-height: 24px;
+}
+
+.lca-hint,
+.lca-provenance {
+    margin: 4px 0;
+    font-size: 0.875rem;
+    color: var(--bs-secondary-color, #5b6168);
+}
+
+.lca-provenance {
+    margin-top: 12px;
+}
+
+.lca-notice {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    font-size: 0.875rem;
+    background-color: var(--bs-tertiary-bg, #f8f9fa);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 8px;
+}
+
+.lca-policy {
+    padding: 12px;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 8px;
+}
+
+.lca-progress {
+    margin-top: 12px;
+}
+
+.lca-progress p {
+    margin: 0;
+}
+
+.lca-progress progress {
+    width: 100%;
+}
+
+.lca-options {
+    margin: 12px 0;
+}
+
+.lca-warnings {
+    padding-left: 20px;
+    margin: 8px 0;
+    font-size: 0.875rem;
+}
+
+/* Tree with the items of a blueprint. */
+.lca-tree,
+.lca-tree ul,
+.lca-findings,
+.lca-workload,
+.lca-library,
+.lca-totals {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.lca-tree > li {
+    padding: 12px;
+    margin-bottom: 8px;
+    background-color: var(--bs-tertiary-bg, #f8f9fa);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 8px;
+}
+
+.lca-tree ul ul {
+    margin-left: 28px;
+}
+
+.lca-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 32px;
+    margin-top: 6px;
+}
+
+.lca-row .form-check-input {
+    position: static;
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    margin: 2px;
+}
+
+.lca-row .form-control {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: auto;
+    padding: 4px 8px;
+}
+
+.lca-row-section .form-control {
+    font-weight: 600;
+}
+
+.lca-target {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 8px 0 8px 32px;
+    font-size: 0.875rem;
+}
+
+.lca-target label {
+    white-space: nowrap;
+}
+
+.lca-details {
+    margin: 2px 0 6px 32px;
+    font-size: 0.875rem;
+}
+
+.lca-details summary {
+    min-height: 24px;
+}
+
+.lca-text {
+    max-height: 320px;
+    padding: 8px 12px;
+    margin: 4px 0;
+    overflow: auto;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+    background-color: var(--bs-body-bg, #fff);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 6px;
+}
+
+.lca-text h2,
+.lca-text h3,
+.lca-text h4 {
+    font-size: 1rem;
+}
+
+.lca-text .lca-answers {
+    padding-left: 20px;
+    margin: 0;
+    list-style: disc;
+}
+
+.lca-tag {
+    display: inline-block;
+    padding: 1px 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--bs-body-color, #1d2125);
+    white-space: nowrap;
+    background-color: var(--bs-secondary-bg, #e9ecef);
+    border-radius: 10px;
+}
+
+.lca-library li {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+}
+
+.lca-library,
+.lca-library strong {
+    width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* Report of the audit, also used on a page of its own. */
+.lca-report {
+    max-width: 900px;
+}
+
+.lca-totals {
+    display: flex;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.lca-totals li {
+    flex: 1 1 0;
+    padding: 8px 12px;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 8px;
+}
+
+.lca-totals strong {
+    display: block;
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.lca-finding {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 8px 0 8px 10px;
+    margin-bottom: 4px;
+    border-left: 4px solid var(--bs-border-color, #dee2e6);
+}
+
+.lca-finding div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.lca-finding strong,
+.lca-finding span {
+    margin-right: 4px;
+}
+
+.lca-finding strong {
+    display: block;
+}
+
+.lca-finding a {
+    display: inline-block;
+    min-height: 24px;
+    text-decoration: underline;
+}
+
+.lca-error {
+    border-left-color: var(--bs-danger, #ca3120);
+}
+
+.lca-warning {
+    border-left-color: var(--bs-warning, #f0ad4e);
+}
+
+.lca-workload li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    padding: 8px 0;
+}
+
+.lca-workload-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.lca-bar {
+    grid-column: 1 / -1;
+    height: 8px;
+    overflow: hidden;
+    background-color: var(--bs-secondary-bg, #e9ecef);
+    border-radius: 4px;
+}
+
+.lca-bar span {
+    display: block;
+    height: 100%;
+    background-color: var(--bs-primary, #0f6cbf);
+}
+
+.lca-overloaded .lca-bar span {
+    background-color: var(--bs-danger, #ca3120);
+}
+
+.lca-workload .lca-hint {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+/* Text for screen readers. The class of the theme has a different name in Moodle 4.5. */
+.lca-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 575px) {
+    .lca-drawer {
+        width: 100vw;
+    }
+
+    .lca-tabs .nav-link {
+        font-size: 0.8rem;
+    }
+}

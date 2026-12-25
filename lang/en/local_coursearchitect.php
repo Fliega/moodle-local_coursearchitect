@@ -1,0 +1,317 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+/**
+ * Language strings.
+ *
+ * @package    local_coursearchitect
+ * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @author     Fliega
+ * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+$string['action_aidraft'] = 'AI draft';
+$string['action_scaffold'] = 'Content added to the course';
+$string['ainotice_courseoff'] = 'AI tools are switched off in this course. A person who may change the course settings can switch them on.';
+$string['ainotice_disabled'] = 'AI drafts are switched off for this site.';
+$string['ainotice_nopermission'] = 'You do not have permission to use AI drafts in this course.';
+$string['ainotice_noprovider'] = 'No AI provider for text generation is set up on this site. Ask your administrator. All other functions work without AI.';
+$string['area_accessibility'] = 'Accessibility';
+$string['area_alignment'] = 'Grading and completion';
+$string['area_workload'] = 'Student workload';
+$string['artefacts'] = 'Draft for each section';
+$string['attachrubric'] = 'Attach rubric';
+$string['auditdone'] = 'Health audit finished. Errors: {$a->errors}, warnings: {$a->warnings}';
+$string['auditintro'] = 'Checks texts, links and tables for accessibility, looks for missing rubrics, grade categories and completion settings, and estimates the workload of each section. Nothing in the course is changed.';
+$string['auditpage'] = 'Course health audit';
+$string['auditrunning'] = 'Checking the course';
+$string['blueprintdeleted'] = 'Blueprint deleted';
+$string['blueprintfile'] = 'Or choose a file (JSON, Markdown or text)';
+$string['blueprintname'] = 'Name of the blueprint';
+$string['blueprintsaved'] = 'Blueprint saved';
+$string['completionoff'] = 'Completion tracking is switched off in this course, so completion conditions are left out.';
+$string['correctanswer'] = 'Correct';
+$string['counts'] = 'sections: {$a->sections}, activities: {$a->activities}, rubrics: {$a->rubrics}, questions: {$a->questions}';
+$string['coursearchitect:audit'] = 'View the health audit of a course';
+$string['coursearchitect:shareblueprint'] = 'Share blueprints with other teachers';
+$string['coursearchitect:use'] = 'Add course content with Course Architect';
+$string['coursearchitect:useai'] = 'Draft course content with AI';
+$string['deleteblueprint'] = 'Delete blueprint';
+$string['deleteblueprintconfirm'] = 'Delete the blueprint "{$a}"? Courses made with it are not changed.';
+$string['disabled'] = 'Course Architect is switched off for this site.';
+$string['downloadjson'] = 'Save Blueprint JSON';
+$string['draftcategory'] = 'Course Architect Drafts - Review Required';
+$string['draftcategory_info'] = 'Questions added by Course Architect. They are drafts: check each one and set its status to "Ready" before students can answer it.';
+$string['draftincomplete'] = 'The draft is incomplete. Sections that failed have a button to try again.';
+$string['draftingoutline'] = 'Drafting the outline';
+$string['draftingsection'] = 'Drafting section {$a->number} of {$a->total}';
+$string['draftprogress'] = 'Progress of the draft';
+$string['draftready'] = 'The draft is ready. Check it before you add it to the course.';
+$string['draftstopped'] = 'Drafting stopped. Finished sections are kept.';
+$string['draftwithai'] = 'Draft with AI';
+$string['duration'] = '{$a->hours} h {$a->minutes} min';
+$string['emptypath'] = 'Completion tracking is switched off in this course. Its format shows students only activities with completion tracking, so they see an empty path. Switch it on in the course settings.';
+$string['error_aianswer'] = 'The AI service returned an answer that could not be read. Try again, or use a shorter syllabus.';
+$string['error_aibusy'] = 'Another draft of yours is still running. Try again when it has finished.';
+$string['error_ailimit'] = 'You have reached the limit of {$a} AI requests per hour. Try again later.';
+$string['error_aipolicy'] = 'Accept the AI policy first.';
+$string['error_airequest'] = 'The AI service did not answer. Try again later.';
+$string['error_aiunavailable'] = 'AI drafts are not available in this course.';
+$string['error_blueprintformat'] = 'This is not a blueprint of Course Architect.';
+$string['error_blueprintmissing'] = 'This blueprint does not exist, or you may not use it.';
+$string['error_blueprintsize'] = 'The blueprint is larger than {$a}.';
+$string['error_blueprintversion'] = 'This blueprint was made with a newer version of Course Architect. Update the plugin first.';
+$string['error_choosepattern'] = 'Choose a course pattern first.';
+$string['error_filesize'] = 'The file is too large.';
+$string['error_format'] = 'The format of this course does not use sections.';
+$string['error_librarylimit'] = 'You can save up to {$a} blueprints. Delete one first.';
+$string['error_locked'] = 'Somebody else is adding content to this course at the moment. Try again in a minute.';
+$string['error_maxsections'] = 'This course can have up to {$a} sections. Choose fewer sections or add the content to existing ones.';
+$string['error_name'] = 'Enter a name for the blueprint.';
+$string['error_nosections'] = 'There is no section to add. Select at least one.';
+$string['error_nosyllabus'] = 'Enter a syllabus or learning objectives first.';
+$string['error_outline'] = 'No section or activity was found in the outline.';
+$string['error_pattern'] = 'This course pattern does not exist.';
+$string['error_target'] = 'A chosen section no longer exists in this course. Load the page again.';
+$string['error_textlength'] = 'The text is longer than {$a} characters.';
+$string['error_undo'] = 'This can no longer be undone.';
+$string['error_undouserdata'] = 'Students have already worked with "{$a}". Nothing was removed.';
+$string['event_blueprint_deleted'] = 'Blueprint deleted';
+$string['event_blueprint_saved'] = 'Blueprint saved';
+$string['event_course_scaffolded'] = 'Course content added from a blueprint';
+$string['event_draft_generated'] = 'AI draft created';
+$string['event_scaffold_undone'] = 'Added course content removed';
+$string['exportcourse'] = 'Use this course as a blueprint';
+$string['exporthelp'] = 'Turns the sections, pages, assignments with rubrics, quizzes and forums of this course into a blueprint. Student data, files and existing questions are not included.';
+$string['exportpreview'] = 'Preview this course';
+$string['exporttexts'] = 'Include descriptions and page texts';
+$string['fileread'] = 'File loaded: {$a}';
+$string['finding_alt'] = 'Images without alternative text: {$a}';
+$string['finding_altfilename'] = 'Images with a file name as alternative text: {$a}';
+$string['finding_completionoff'] = 'Completion tracking is switched off for the course.';
+$string['finding_emptyheading'] = 'Empty headings: {$a}';
+$string['finding_emptylink'] = 'Links without text: {$a}';
+$string['finding_emptypath'] = 'Completion tracking is switched off for the course, so students see an empty path.';
+$string['finding_headingjump'] = 'A heading level is skipped: {$a}';
+$string['finding_nocategories'] = 'Graded activities without any grade category: {$a}';
+$string['finding_nocompletion'] = 'No completion condition is set.';
+$string['finding_norubric'] = 'Graded without a rubric or marking guide.';
+$string['finding_offpath'] = 'No completion condition is set, so students do not see it on their path.';
+$string['finding_rubricincomplete'] = 'The rubric or marking guide is not ready for use.';
+$string['finding_tableheader'] = 'Tables without header cells: {$a}';
+$string['finding_uncategorised'] = 'The grade is not in a grade category.';
+$string['finding_vaguelink'] = 'Link texts that do not describe the target: {$a}';
+$string['fixit'] = 'Fix it';
+$string['fromlibrary'] = 'Saved blueprints';
+$string['fromoutline'] = 'Text outline or JSON blueprint';
+$string['frompattern'] = 'Course patterns';
+$string['include'] = 'Include';
+$string['item_application'] = 'Application task: {$a}';
+$string['item_application_desc'] = 'Apply what you prepared and discussed to a new problem. Explain your steps and give your sources.';
+$string['item_casebrief'] = 'Case: {$a}';
+$string['item_casebrief_desc'] = 'Read the case before the seminar and note the positions of the people involved.';
+$string['item_casediscussion'] = 'Case discussion: {$a}';
+$string['item_casediscussion_desc'] = 'Post your view of the case with one argument, then reply to at least one other post.';
+$string['item_example'] = 'Example from practice: {$a}';
+$string['item_example_desc'] = 'A situation from daily work that shows how the rules apply.';
+$string['item_knowledgecheck'] = 'Knowledge check: {$a}';
+$string['item_knowledgecheck_desc'] = 'A short test on the rules of this unit.';
+$string['item_labguide'] = 'Lab guide: {$a}';
+$string['item_labguide_desc'] = 'Read the aim, the safety rules and the procedure before you come to the lab.';
+$string['item_labreport'] = 'Lab report: {$a}';
+$string['item_labreport_desc'] = 'Hand in your report with aim, method, results and discussion.';
+$string['item_policy'] = 'Rules: {$a}';
+$string['item_policy_desc'] = 'The rules of this unit and the people they apply to.';
+$string['item_positionpaper'] = 'Position paper: {$a}';
+$string['item_positionpaper_desc'] = 'Take a position on the case and defend it with evidence from the readings.';
+$string['item_prepare'] = 'Prepare: {$a}';
+$string['item_prepare_desc'] = 'Work through this page before class.';
+$string['item_questionsforclass'] = 'Questions for class: {$a}';
+$string['item_questionsforclass_desc'] = 'Post the question you would most like to discuss in class.';
+$string['item_readiness'] = 'Readiness check: {$a}';
+$string['item_readiness_desc'] = 'A short check of the preparation. Take it before class.';
+$string['item_weeklyquiz'] = 'Weekly quiz: {$a}';
+$string['item_weeklyquiz_desc'] = 'A short quiz on the methods and results of this week.';
+$string['itemtitle'] = 'Title';
+$string['lastscaffold'] = 'Last addition:';
+$string['libraryempty'] = 'There are no saved blueprints yet.';
+$string['morefindings'] = '{$a} more findings of this kind are not listed.';
+$string['nofindings'] = 'Nothing found.';
+$string['option_hidden'] = 'Hide new content from students until I show it';
+$string['option_link'] = 'Add the questions to their quiz. Such quizzes stay hidden, and students cannot start them until you have set every question to "Ready".';
+$string['outline'] = 'Outline';
+$string['outlineexample'] = '# Week 1: Cell structure
+- Page: Parts of a cell
+- Assignment: Microscope report
+- Quiz: Cell quiz
+- Forum: Questions about cells';
+$string['outlinehelp'] = 'One line per item. Lines such as "Week 1: Topic" or "# Topic" start a section. Lines that start with page, assignment, quiz or forum become activities. A JSON blueprint can be pasted here as well.';
+$string['overloaded'] = 'High';
+$string['pathhint'] = 'This course format shows students only activities with completion tracking, and no section descriptions. New activities always get a completion condition.';
+$string['pattern'] = 'Course pattern';
+$string['pattern_compliance'] = 'Compliance training';
+$string['pattern_compliance_desc'] = 'Rules, an example from practice and a knowledge check per unit';
+$string['pattern_compliance_summary'] = 'Read the rules and the example, then take the knowledge check.';
+$string['pattern_flipped'] = 'Flipped classroom';
+$string['pattern_flipped_desc'] = 'Preparation page, readiness check, questions for class and application task per week';
+$string['pattern_flipped_summary'] = 'Prepare before class, bring your questions, then apply what you have learned.';
+$string['pattern_lab'] = 'Science and engineering lab';
+$string['pattern_lab_desc'] = 'Lab guide, lab report and quiz per week';
+$string['pattern_lab_summary'] = 'Read the lab guide, carry out the experiment and hand in your report.';
+$string['pattern_seminar'] = 'Case study seminar';
+$string['pattern_seminar_desc'] = 'Case, discussion and position paper per week';
+$string['pattern_seminar_summary'] = 'Read the case, discuss it with the group and write down your position.';
+$string['pluginname'] = 'Course Architect';
+$string['previewoutline'] = 'Preview outline';
+$string['previewpattern'] = 'Preview pattern';
+$string['previewready'] = 'The preview is ready';
+$string['previewtitle'] = 'Scaffold Preview & Selection';
+$string['privacy:metadata:core_ai'] = 'The text a teacher enters for an AI draft is sent to the AI subsystem, which passes it to the provider the administrator has set up. The name of the teacher is not part of the request.';
+$string['privacy:metadata:core_question'] = 'Questions are stored in the question bank with the teacher as author.';
+$string['privacy:metadata:logs'] = 'Operations of teachers, kept to undo the last one and for reports.';
+$string['privacy:metadata:logs:actiontype'] = 'The kind of operation.';
+$string['privacy:metadata:logs:courseid'] = 'The course.';
+$string['privacy:metadata:logs:summaryjson'] = 'Numbers and ids of the created sections, activities and questions.';
+$string['privacy:metadata:logs:timecreated'] = 'The time of the operation.';
+$string['privacy:metadata:logs:timeundone'] = 'The time at which it was undone.';
+$string['privacy:metadata:logs:userid'] = 'The teacher.';
+$string['privacy:metadata:tpl'] = 'Blueprints that teachers have saved.';
+$string['privacy:metadata:tpl:blueprintjson'] = 'The content of the blueprint.';
+$string['privacy:metadata:tpl:ispublic'] = 'Whether it is shared.';
+$string['privacy:metadata:tpl:name'] = 'The name of the blueprint.';
+$string['privacy:metadata:tpl:timemodified'] = 'The time at which it was saved.';
+$string['privacy:metadata:tpl:userid'] = 'The author.';
+$string['provenance'] = 'Powered by Institutional Moodle AI (Core AI Subsystem). Drafts can contain errors. Check them before you use them.';
+$string['questionspersection'] = 'Questions per section';
+$string['readytoinsert'] = 'Ready to insert - {$a}';
+$string['report_action'] = 'Action';
+$string['report_activities'] = 'Activities';
+$string['report_operation'] = 'Operation';
+$string['report_questions'] = 'Questions';
+$string['report_rubrics'] = 'Rubrics';
+$string['report_sections'] = 'Sections';
+$string['report_source'] = 'Course Architect operations';
+$string['report_timecreated'] = 'Time';
+$string['report_timeundone'] = 'Undone';
+$string['retry'] = 'Try again';
+$string['rubric_analysis'] = 'Analysis';
+$string['rubric_analysis0'] = 'No analysis';
+$string['rubric_analysis1'] = 'Describes the topic but draws no conclusions';
+$string['rubric_analysis2'] = 'Draws conclusions that mostly follow from the material';
+$string['rubric_analysis3'] = 'Draws well-founded conclusions and weighs alternatives';
+$string['rubric_communication'] = 'Structure and language';
+$string['rubric_communication0'] = 'Cannot be followed';
+$string['rubric_communication1'] = 'Hard to follow in several places';
+$string['rubric_communication2'] = 'Clear, with minor weaknesses';
+$string['rubric_communication3'] = 'Clear, precise and well structured throughout';
+$string['rubric_evidence'] = 'Use of evidence';
+$string['rubric_evidence0'] = 'No evidence';
+$string['rubric_evidence1'] = 'Little or unsuitable evidence';
+$string['rubric_evidence2'] = 'Suitable evidence for most statements';
+$string['rubric_evidence3'] = 'Strong evidence for all statements, with correct references';
+$string['rubric_starter'] = 'General rubric';
+$string['rubric_understanding'] = 'Understanding of the topic';
+$string['rubric_understanding0'] = 'No understanding shown';
+$string['rubric_understanding1'] = 'Basic understanding with errors';
+$string['rubric_understanding2'] = 'Good understanding with minor gaps';
+$string['rubric_understanding3'] = 'Complete and accurate understanding';
+$string['runaudit'] = 'Run health audit';
+$string['saveblueprint'] = 'Save blueprint';
+$string['savetolibrary'] = 'Save as a blueprint';
+$string['scaffolddone'] = 'Added to the course - {$a}';
+$string['scaffolding'] = 'Adding the content to the course';
+$string['scaffoldselected'] = 'Scaffold Selected into Course';
+$string['scope'] = 'Available to';
+$string['scope_category'] = 'Teachers in this course category';
+$string['scope_own'] = 'Only me';
+$string['scope_site'] = 'All teachers on this site';
+$string['sectionfailed'] = 'This section could not be drafted.';
+$string['sectionnumbered'] = 'Section {$a}';
+$string['sectiontitle'] = 'Section title';
+$string['setting_activityminutes'] = 'Minutes per activity';
+$string['setting_activityminutes_desc'] = 'Time students need for one activity, without reading its text. One type per line, for example "quiz=30". A time limit set in a quiz is used instead. Types that are not listed count as 0.';
+$string['setting_ai_desc'] = 'AI drafts use the AI subsystem of Moodle. They appear when a provider for the action "Generate text" is set up. No other service is contacted.';
+$string['setting_aihourlimit'] = 'AI requests per hour';
+$string['setting_aihourlimit_desc'] = 'Limit for each teacher. A draft needs one request for the outline and one for each section. 0 means no limit.';
+$string['setting_enableai'] = 'AI drafts';
+$string['setting_enableai_desc'] = 'Lets teachers with the capability "local/coursearchitect:useai" draft sections from a syllabus.';
+$string['setting_enabled'] = 'Enable Course Architect';
+$string['setting_enabled_desc'] = 'Shows the button on course pages in editing mode and the health audit in the course navigation.';
+$string['setting_logdays'] = 'Keep operations for (days)';
+$string['setting_logdays_desc'] = 'Older entries are deleted. Course content is not affected. 0 keeps them.';
+$string['setting_overloadminutes'] = 'High workload from (minutes)';
+$string['setting_overloadminutes_desc'] = 'Sections with a higher estimate are marked in the health audit.';
+$string['setting_readingspeed'] = 'Reading speed (words per minute)';
+$string['setting_readingspeed_desc'] = 'Used for the workload estimate.';
+$string['setting_syllabuslimit'] = 'Length of a syllabus (characters)';
+$string['setting_syllabuslimit_desc'] = 'Longest text that can be sent for an AI draft.';
+$string['setting_undohours'] = 'Undo is possible for (hours)';
+$string['setting_undohours_desc'] = 'After this time, added content can only be deleted by hand. 0 switches undo off.';
+$string['severity_error'] = 'Error';
+$string['severity_info'] = 'Note';
+$string['severity_warning'] = 'Warning';
+$string['showcontent'] = 'Show content';
+$string['showquestion'] = 'Show question';
+$string['showrubric'] = 'Show rubric';
+$string['starter_keyideas'] = 'Key ideas';
+$string['starter_keyideas_text'] = 'Explain the most important ideas here. One idea per paragraph is easier to read.';
+$string['starter_outcomes'] = 'Learning outcomes';
+$string['starter_outcomes_text'] = 'After this page you will be able to:';
+$string['starter_reflection'] = 'Check your understanding';
+$string['starter_reflection_text'] = 'Which of these ideas is new to you, and where could you use it?';
+$string['stopdraft'] = 'Stop';
+$string['syllabus'] = 'Pasted Syllabus / Learning Objectives:';
+$string['syllabushelp'] = 'Do not enter personal data. The text is sent to the AI provider of your institution.';
+$string['tab_ai'] = 'Moodle AI Draft';
+$string['tab_audit'] = 'Health Audit';
+$string['tab_blueprint'] = 'Blueprint Builder';
+$string['target'] = 'Add to';
+$string['target_new'] = 'New section';
+$string['task_cleanup'] = 'Delete old Course Architect operations';
+$string['topics'] = 'Topics, one per line (optional, replaces the number of weeks)';
+$string['total_errors'] = 'errors';
+$string['total_warnings'] = 'warnings';
+$string['type_questions'] = 'Question bank';
+$string['undo'] = 'Undo';
+$string['undoconfirm'] = 'Remove the content that was added last? Items that were changed or are used elsewhere are kept.';
+$string['undokept'] = 'Kept because they were changed or are in use: {$a}';
+$string['undone'] = 'Removed - sections: {$a->sections}, activities: {$a->activities}, questions: {$a->questions}';
+$string['undosummary'] = '{$a->time} ({$a->counts})';
+$string['unitname'] = 'Unit {$a}';
+$string['vaguelinks'] = 'here, click here, click, link, this link, more, read more, learn more, details, download, this page, website';
+$string['want_assign'] = 'Assignment with rubric';
+$string['want_forum'] = 'Discussion forum';
+$string['want_page'] = 'Lesson page';
+$string['want_questions'] = 'Question bank questions';
+$string['want_quiz'] = 'Quiz for the questions';
+$string['warn_activitylimit'] = 'Only the first {$a} activities of a section are used.';
+$string['warn_missing'] = 'The AI service did not write these items: {$a}';
+$string['warn_module'] = 'Left out because this activity type is not available: {$a}';
+$string['warn_noquestions'] = 'Questions were left out because you may not add questions in this course.';
+$string['warn_norubrics'] = 'Rubrics were left out because you may not manage advanced grading or rubrics are switched off.';
+$string['warn_question'] = 'A question without a usable text or correct answer was left out.';
+$string['warn_questionlimit'] = 'Only the first {$a} questions of an activity are used.';
+$string['warn_rubric'] = 'The rubric of "{$a}" was left out because it has no usable criteria.';
+$string['warn_sectionlimit'] = 'Only the first {$a} sections are used.';
+$string['warn_skipped'] = 'Not included, because Course Architect cannot create these types: {$a}';
+$string['warn_type'] = 'Left out because the type is unknown: {$a}';
+$string['weekname'] = 'Week {$a}';
+$string['weeks'] = 'Number of weeks or units';
+$string['withrubric'] = 'Give assignments a rubric with four levels';
+$string['workloaddetail'] = 'Reading {$a->reading}, activities {$a->activities}';
+$string['workloadhelp'] = 'An estimate from the number of words and a fixed time per activity. Sections above {$a} are marked.';

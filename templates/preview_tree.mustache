@@ -1,0 +1,164 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_coursearchitect/preview_tree
+
+    Checkbox tree with everything that can be created. All texts have been cleaned on the server.
+
+    Context variables required for this template:
+    * warnings - notes about the blueprint
+    * sections - sections with their activities, rubrics and questions
+
+    Example context (json):
+    {
+        "haswarnings": true,
+        "warnings": ["Label (2) cannot be part of a blueprint."],
+        "sections": [{
+            "index": 0,
+            "name": "Week 2: Membrane transport",
+            "summary": "<p>Outcomes</p>",
+            "targets": [{"id": 5, "name": "Week 2", "selected": true}],
+            "failed": false,
+            "activities": [{
+                "index": 0,
+                "section": 0,
+                "typename": "Assignment",
+                "name": "Osmosis lab report",
+                "named": true,
+                "intro": "<p>Task</p>",
+                "content": "",
+                "hasdetails": true,
+                "rubric": {
+                    "section": 0,
+                    "activity": 0,
+                    "name": "Lab report",
+                    "criteria": [{"description": "Data", "levels": [{"score": 0, "definition": "Missing"}]}]
+                },
+                "questions": [{
+                    "index": 0,
+                    "section": 0,
+                    "activity": 0,
+                    "name": "Osmosis",
+                    "bloom": "Apply",
+                    "text": "<p>What happens?</p>",
+                    "answers": [{"text": "Water moves", "correct": true}]
+                }]
+            }]
+        }]
+    }
+}}
+{{#haswarnings}}
+<ul class="lca-warnings">
+    {{#warnings}}<li>{{.}}</li>{{/warnings}}
+</ul>
+{{/haswarnings}}
+<div class="lca-selectall">
+    <button type="button" class="btn btn-link btn-sm" data-action="lca-all">{{#str}}selectall, core{{/str}}</button>
+    <button type="button" class="btn btn-link btn-sm" data-action="lca-none">{{#str}}deselectall, core{{/str}}</button>
+</div>
+<ul class="lca-tree">
+    {{#sections}}
+    <li data-section="{{index}}">
+        <div class="lca-row lca-row-section">
+            <input type="checkbox" class="form-check-input" checked data-item="{{index}}"
+                aria-label="{{#str}}include, local_coursearchitect{{/str}}: {{name}}">
+            <input type="text" class="form-control" value="{{name}}" maxlength="255" data-name="{{index}}"
+                aria-label="{{#str}}sectiontitle, local_coursearchitect{{/str}}">
+        </div>
+        {{#failed}}
+        <div class="lca-notice">
+            <span>{{#str}}sectionfailed, local_coursearchitect{{/str}}</span>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-action="lca-retry" data-index="{{index}}">
+                {{#str}}retry, local_coursearchitect{{/str}}
+            </button>
+        </div>
+        {{/failed}}
+        <div class="lca-target">
+            <label for="lca-target-{{index}}">{{#str}}target, local_coursearchitect{{/str}}</label>
+            <select class="form-select" id="lca-target-{{index}}" data-target-of="{{index}}">
+                <option value="0">{{#str}}target_new, local_coursearchitect{{/str}}</option>
+                {{#targets}}<option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/targets}}
+            </select>
+        </div>
+        {{#summary}}<div class="lca-text">{{{summary}}}</div>{{/summary}}
+        <ul>
+            {{#activities}}
+            <li>
+                <div class="lca-row">
+                    <input type="checkbox" class="form-check-input" checked data-item="{{section}}-{{index}}"
+                        aria-label="{{#str}}include, local_coursearchitect{{/str}}: {{typename}}, {{name}}">
+                    <span class="lca-tag">{{typename}}</span>
+                    {{#named}}
+                    <input type="text" class="form-control" value="{{name}}" maxlength="255" data-name="{{section}}-{{index}}"
+                        aria-label="{{#str}}itemtitle, local_coursearchitect{{/str}}: {{typename}}">
+                    {{/named}}
+                </div>
+                {{#hasdetails}}
+                <details class="lca-details">
+                    <summary>{{#str}}showcontent, local_coursearchitect{{/str}}<span class="lca-sr"> {{name}}</span></summary>
+                    <div class="lca-text">{{{intro}}}{{{content}}}</div>
+                </details>
+                {{/hasdetails}}
+                {{#rubric}}
+                <ul>
+                    <li>
+                        <div class="lca-row">
+                            <input type="checkbox" class="form-check-input" checked data-item="{{section}}-{{activity}}-r"
+                                id="lca-item-{{section}}-{{activity}}-r">
+                            <label for="lca-item-{{section}}-{{activity}}-r">{{#str}}attachrubric, local_coursearchitect{{/str}}: {{name}}</label>
+                        </div>
+                        <details class="lca-details">
+                            <summary>{{#str}}showrubric, local_coursearchitect{{/str}}</summary>
+                            <dl class="lca-text">
+                                {{#criteria}}
+                                <dt>{{description}}</dt>
+                                {{#levels}}<dd><span class="lca-tag">{{score}}</span> {{definition}}</dd>{{/levels}}
+                                {{/criteria}}
+                            </dl>
+                        </details>
+                    </li>
+                </ul>
+                {{/rubric}}
+                <ul>
+                    {{#questions}}
+                    <li>
+                        <div class="lca-row">
+                            <input type="checkbox" class="form-check-input" checked data-item="{{section}}-{{activity}}-q{{index}}"
+                                id="lca-item-{{section}}-{{activity}}-q{{index}}">
+                            <label for="lca-item-{{section}}-{{activity}}-q{{index}}">{{name}}</label>
+                            {{#bloom}}<span class="lca-tag">{{bloom}}</span>{{/bloom}}
+                        </div>
+                        <details class="lca-details">
+                            <summary>{{#str}}showquestion, local_coursearchitect{{/str}}<span class="lca-sr"> {{name}}</span></summary>
+                            <div class="lca-text">
+                                {{{text}}}
+                                <ul class="lca-answers">
+                                    {{#answers}}
+                                    <li>{{text}}{{#correct}} <span class="lca-tag">{{#str}}correctanswer, local_coursearchitect{{/str}}</span>{{/correct}}</li>
+                                    {{/answers}}
+                                </ul>
+                            </div>
+                        </details>
+                    </li>
+                    {{/questions}}
+                </ul>
+            </li>
+            {{/activities}}
+        </ul>
+    </li>
+    {{/sections}}
+</ul>

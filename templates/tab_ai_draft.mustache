@@ -1,0 +1,93 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_coursearchitect/tab_ai_draft
+
+    Tab for drafts from the AI subsystem.
+
+    Context variables required for this template:
+    * ai.available - whether drafts can be requested
+    * ai.notice - why they cannot
+    * ai.needspolicy - whether the user still has to accept the AI policy
+    * ai.policy - the policy as trusted HTML from the language pack
+
+    Example context (json):
+    {
+        "ai": {
+            "available": true,
+            "notice": "",
+            "needspolicy": true,
+            "policy": "<p>Policy</p>",
+            "syllabuslimit": 20000
+        }
+    }
+}}
+{{#ai}}
+{{^available}}
+<div class="alert alert-info" role="note">{{notice}}</div>
+{{/available}}
+{{#available}}
+{{#needspolicy}}
+<div class="lca-policy" data-region="lca-policy">
+    {{{policy}}}
+    <button type="button" class="btn btn-primary" data-action="lca-policy">{{#str}}acceptai, core_ai{{/str}}</button>
+</div>
+{{/needspolicy}}
+<form data-form="ai" {{#needspolicy}}hidden{{/needspolicy}}>
+    <label class="lca-subtitle" for="lca-syllabus">{{#str}}syllabus, local_coursearchitect{{/str}}</label>
+    <textarea class="form-control" id="lca-syllabus" name="syllabus" rows="7" aria-describedby="lca-syllabus-help"
+        {{#syllabuslimit}}maxlength="{{syllabuslimit}}"{{/syllabuslimit}}></textarea>
+    <p class="lca-hint" id="lca-syllabus-help">{{#str}}syllabushelp, local_coursearchitect{{/str}}</p>
+    <fieldset class="lca-artefacts">
+        <legend class="lca-subtitle">{{#str}}artefacts, local_coursearchitect{{/str}}</legend>
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="lca-want-page" name="artefacts" value="page" checked>
+            <label class="form-check-label" for="lca-want-page">{{#str}}want_page, local_coursearchitect{{/str}}</label>
+        </div>
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="lca-want-assign" name="artefacts" value="assign" checked>
+            <label class="form-check-label" for="lca-want-assign">{{#str}}want_assign, local_coursearchitect{{/str}}</label>
+        </div>
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="lca-want-questions" name="artefacts" value="questions" checked>
+            <label class="form-check-label" for="lca-want-questions">{{#str}}want_questions, local_coursearchitect{{/str}}</label>
+        </div>
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="lca-want-quiz" name="artefacts" value="quiz">
+            <label class="form-check-label" for="lca-want-quiz">{{#str}}want_quiz, local_coursearchitect{{/str}}</label>
+        </div>
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="lca-want-forum" name="artefacts" value="forum">
+            <label class="form-check-label" for="lca-want-forum">{{#str}}want_forum, local_coursearchitect{{/str}}</label>
+        </div>
+    </fieldset>
+    <label for="lca-questions">{{#str}}questionspersection, local_coursearchitect{{/str}}</label>
+    <input type="number" class="form-control lca-number" id="lca-questions" name="questions" min="1" max="10" value="5">
+    <div class="lca-buttons">
+        <button type="submit" class="btn btn-secondary">{{#str}}draftwithai, local_coursearchitect{{/str}}</button>
+        <button type="button" class="btn btn-outline-secondary" data-action="lca-stop" hidden>
+            {{#str}}stopdraft, local_coursearchitect{{/str}}
+        </button>
+    </div>
+    <div class="lca-progress" data-region="lca-progress" hidden>
+        <p data-region="lca-progress-text"></p>
+        <progress max="100" value="0" aria-label="{{#str}}draftprogress, local_coursearchitect{{/str}}"></progress>
+    </div>
+</form>
+<p class="lca-provenance">{{#str}}provenance, local_coursearchitect{{/str}}</p>
+{{/available}}
+{{/ai}}

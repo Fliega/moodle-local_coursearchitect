@@ -1,0 +1,19 @@
+# Changelog
+
+## 1.0.0 (2026-12-25)
+
+First release for Moodle 4.5 to 5.3.
+
+### Added
+
+- Drawer on course pages in editing mode with the tabs Blueprint Builder, Moodle AI Draft and Health Audit
+- Four course patterns, a parser for text and Markdown outlines, and import and export of courses as JSON blueprints
+- Saved blueprints for the teacher, a course category or the whole site
+- Preview with a checkbox for each section, activity, rubric and question, editable titles and a choice of the target
+  section
+- Creation of sections, pages, assignments with rubrics, quizzes, forums and question bank drafts in one step, and undo
+  of the last addition
+- Drafts from a syllabus with the AI subsystem of Moodle, with a limit of requests per hour
+- Health audit for accessibility, grading, completion and student workload, also as a page for teachers without editing
+  rights
+- Report builder source, events, privacy provider and a scheduled task that deletes old operations

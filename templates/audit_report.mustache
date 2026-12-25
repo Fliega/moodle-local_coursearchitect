@@ -1,0 +1,102 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_coursearchitect/audit_report
+
+    Result of the audit, used in the drawer and on the report page.
+
+    Context variables required for this template:
+    * errors, warnings - totals
+    * areas - findings by area
+    * workload - estimated time per section
+
+    Example context (json):
+    {
+        "errors": 1,
+        "warnings": 1,
+        "areas": [{
+            "key": "accessibility",
+            "name": "Accessibility",
+            "errors": 1,
+            "warnings": 0,
+            "total": 1,
+            "more": 0,
+            "hasfindings": true,
+            "findings": [{
+                "severity": "error",
+                "severityname": "Error",
+                "iserror": true,
+                "iswarning": false,
+                "rule": "alt",
+                "message": "Images without alternative text: 1",
+                "item": "Lecture overview",
+                "url": "https://example.com/course/modedit.php?update=5"
+            }]
+        }],
+        "overloaded": 1,
+        "limit": "8 h 0 min",
+        "workload": [{
+            "name": "Week 1",
+            "words": 1200,
+            "activityminutes": 600,
+            "readingminutes": 6,
+            "totalminutes": 606,
+            "readingtime": "0 h 6 min",
+            "activitytime": "10 h 0 min",
+            "totaltime": "10 h 6 min",
+            "percent": 100,
+            "overloaded": true
+        }]
+    }
+}}
+<ul class="lca-totals">
+    <li><strong>{{errors}}</strong> {{#str}}total_errors, local_coursearchitect{{/str}}</li>
+    <li><strong>{{warnings}}</strong> {{#str}}total_warnings, local_coursearchitect{{/str}}</li>
+</ul>
+{{#areas}}
+<h3 class="lca-subtitle">{{name}}</h3>
+{{^hasfindings}}
+<p class="lca-hint">{{#str}}nofindings, local_coursearchitect{{/str}}</p>
+{{/hasfindings}}
+{{#hasfindings}}
+<ul class="lca-findings">
+    {{#findings}}
+    <li class="lca-finding lca-{{severity}}">
+        <span class="lca-tag">{{severityname}}</span>
+        <div>
+            {{#item}}<strong>{{item}}</strong>{{/item}}
+            <span>{{message}}</span>
+            {{#url}}<a href="{{url}}">{{#str}}fixit, local_coursearchitect{{/str}}<span class="lca-sr"> {{item}}: {{message}}</span></a>{{/url}}
+        </div>
+    </li>
+    {{/findings}}
+</ul>
+{{#more}}<p class="lca-hint">{{#str}}morefindings, local_coursearchitect, {{more}}{{/str}}</p>{{/more}}
+{{/hasfindings}}
+{{/areas}}
+<h3 class="lca-subtitle">{{#str}}area_workload, local_coursearchitect{{/str}}</h3>
+<p class="lca-hint">{{#str}}workloadhelp, local_coursearchitect, {{limit}}{{/str}}</p>
+<ul class="lca-workload">
+    {{#workload}}
+    <li class="{{#overloaded}}lca-overloaded{{/overloaded}}">
+        <span class="lca-workload-name">{{name}}</span>
+        <span class="lca-workload-total">{{totaltime}}{{#overloaded}} <span class="lca-tag">{{#str}}overloaded, local_coursearchitect{{/str}}</span>{{/overloaded}}</span>
+        <span class="lca-bar" aria-hidden="true"><span style="width: {{percent}}%"></span></span>
+        <span class="lca-hint">{{#str}}workloaddetail, local_coursearchitect, {"reading": {{#quote}}{{readingtime}}{{/quote}}, "activities": {{#quote}}{{activitytime}}{{/quote}}}{{/str}}</span>
+    </li>
+    {{/workload}}
+</ul>

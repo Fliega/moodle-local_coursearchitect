@@ -1,0 +1,52 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_coursearchitect/library_list
+
+    Saved blueprints.
+
+    Context variables required for this template:
+    * blueprints - own and shared blueprints
+
+    Example context (json):
+    {
+        "hasblueprints": true,
+        "blueprints": [{"id": 1, "name": "Biology", "scopename": "Only me", "date": "25/12/26", "candelete": true}]
+    }
+}}
+{{^hasblueprints}}
+<p class="lca-hint">{{#str}}libraryempty, local_coursearchitect{{/str}}</p>
+{{/hasblueprints}}
+{{#hasblueprints}}
+<ul class="lca-library">
+    {{#blueprints}}
+    <li>
+        <span><strong>{{name}}</strong> <span class="lca-hint">{{scopename}}, {{date}}</span></span>
+        <span class="lca-buttons">
+            <button type="button" class="btn btn-sm btn-secondary" data-action="lca-load" data-id="{{id}}">
+                {{#str}}preview, core{{/str}}<span class="lca-sr"> {{name}}</span>
+            </button>
+            {{#candelete}}
+            <button type="button" class="btn btn-sm btn-outline-danger" data-action="lca-delete" data-id="{{id}}" data-name="{{name}}">
+                {{#str}}delete, core{{/str}}<span class="lca-sr"> {{name}}</span>
+            </button>
+            {{/candelete}}
+        </span>
+    </li>
+    {{/blueprints}}
+</ul>
+{{/hasblueprints}}
