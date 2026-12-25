@@ -83,7 +83,7 @@ The audit is available in the drawer and as a page in the course navigation. It 
 | PHP | 8.1 or later, as required by the Moodle release |
 | Databases | PostgreSQL and MariaDB (tested), MySQL |
 | Course formats | All formats with sections, see [Course formats](#course-formats) |
-| Release | 1.0.0 (stable) |
+| Release | 1.0.1 (stable) |
 | Dependencies | None. Optional: a provider for the AI action "Generate text" |
 
 ### Course formats
