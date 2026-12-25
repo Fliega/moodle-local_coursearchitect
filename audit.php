@@ -28,6 +28,7 @@ require(__DIR__ . '/../../config.php');
 $id = required_param('id', PARAM_INT);
 
 $course = get_course($id);
+$PAGE->set_url('/local/coursearchitect/audit.php', ['id' => $course->id]);
 require_login($course);
 $context = context_course::instance($course->id);
 require_capability('local/coursearchitect:audit', $context);
@@ -36,7 +37,6 @@ if (!get_config('local_coursearchitect', 'enabled') || (int)$course->id === (int
 }
 
 $title = get_string('auditpage', 'local_coursearchitect');
-$PAGE->set_url(new moodle_url('/local/coursearchitect/audit.php', ['id' => $course->id]));
 $PAGE->set_pagelayout('report');
 $PAGE->set_title($title . moodle_page::TITLE_SEPARATOR . format_string($course->shortname, true, ['context' => $context]));
 $PAGE->set_heading(format_string($course->fullname, true, ['context' => $context]));

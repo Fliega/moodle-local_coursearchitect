@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 (2026-12-25)
+
+- The health audit page comes back after a login that has expired, without a debugging message.
+- The button that closes the drawer has the intended size.
+
 ## 1.0.0 (2026-12-25)
 
 First release for Moodle 4.5 to 5.3.

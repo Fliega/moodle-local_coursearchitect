@@ -64,7 +64,7 @@ body:has(.dropdown-menu.show) .lca-drawer {
     filter: invert(1);
 }
 
-.lca-close {
+.lca-header .lca-close {
     min-width: 36px;
     font-size: 1.5rem;
     line-height: 1;
