@@ -210,6 +210,7 @@ names start with `local_coursearchitect_`.
 - Moodle creates activities one by one. A semester with 60 to 80 activities took 3 to 6 seconds on a test server, several
   hundred can take minutes and exceed the time limit of the web server. Add large blueprints in parts.
 - The drawer is not available in the Moodle App.
+- The history for undoing a change is not part of course backups.
 
 ## Roadmap
 
