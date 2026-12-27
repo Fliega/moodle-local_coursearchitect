@@ -199,6 +199,7 @@ $string['privacy:metadata:tpl:userid'] = 'The author.';
 $string['provenance'] = 'Powered by Institutional Moodle AI (Core AI Subsystem). Drafts can contain errors. Check them before you use them.';
 $string['questionspersection'] = 'Questions per section';
 $string['readytoinsert'] = 'Ready to insert - {$a}';
+$string['reloadhint'] = 'The page is being loaded again. If this takes very long or was stopped, reload the page yourself to see the changes.';
 $string['report_action'] = 'Action';
 $string['report_activities'] = 'Activities';
 $string['report_operation'] = 'Operation';

@@ -3,7 +3,11 @@
 ## 1.0.2 (2026-12-26)
 
 - Teachers on a slow connection no longer add everything twice. The button *Scaffold Selected into Course* could be
-  pressed again while the page was loading after the first time.
+  pressed again while the page was loading after the first time, and also by changing the selection meanwhile. When the
+  answer of the server gets lost, pressing the button again reports what was added instead of adding it once more.
+- When the page does not load again after adding, a message says that it has to be reloaded.
+- The browser asks before a typed syllabus or outline, or a changed preview, is lost, for example when the session has ended
+  and Moodle opens the login page.
 - Undo keeps activities to which a teacher has added own questions, exceptions for single students, extensions or access
   restrictions. Before, a quiz with own questions was deleted without a note.
 - The notes about too many activities or questions name the whole blueprint, not a section or an activity.

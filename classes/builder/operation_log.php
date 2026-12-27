@@ -56,6 +56,43 @@ class operation_log {
     }
 
     /**
+     * Returns the result of a scaffold that the current user requests once more, for example after a lost answer.
+     *
+     * @param int $courseid The course.
+     * @param string $requestid Id of the request, empty if the caller does not use one.
+     * @return array|null Log id, numbers and warnings, or null if it has not been carried out or was undone.
+     */
+    public static function repeated(int $courseid, string $requestid): ?array {
+        global $DB, $USER;
+        if ($requestid === '') {
+            return null;
+        }
+        $records = $DB->get_records_select(
+            'local_coursearchitect_logs',
+            'courseid = :courseid AND userid = :userid AND actiontype = :action AND timeundone = 0 AND timecreated > :since',
+            [
+                'courseid' => $courseid,
+                'userid' => $USER->id,
+                'action' => self::SCAFFOLD,
+                'since' => \core\di::get(\core\clock::class)->time() - DAYSECS,
+            ],
+            'id DESC',
+            'id, summaryjson'
+        );
+        foreach ($records as $record) {
+            $summary = json_decode((string)$record->summaryjson, true);
+            if (($summary['request'] ?? '') === $requestid) {
+                return [
+                    'logid' => (int)$record->id,
+                    'counts' => $summary['counts'],
+                    'warnings' => array_values(array_unique($summary['warnings'])),
+                ];
+            }
+        }
+        return null;
+    }
+
+    /**
      * Returns the last scaffold of the current user in a course if it can still be undone.
      *
      * @param int $courseid The course.

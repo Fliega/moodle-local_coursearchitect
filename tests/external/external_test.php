@@ -101,6 +101,19 @@ final class external_test extends \advanced_testcase {
         $export = $this->data('export_course', ['courseid' => $id]);
         $this->assertCount(2, json_decode($export['blueprint'], true)['sections'][0]['activities']);
         $this->assertSame(0, $this->data('run_audit', ['courseid' => $id])['errors']);
+
+        // The same request once more, after a lost answer, adds nothing. Without an id, or after an undo, it does.
+        $request = ['courseid' => $id, 'blueprint' => $outline['blueprint'], 'source' => 'outline', 'requestid' => 'k3f9'];
+        $count = static fn(): int => count(get_fast_modinfo($id)->get_cms());
+        $first = $this->data('scaffold_items', $request);
+        $after = $count();
+        $this->assertSame($first, $this->data('scaffold_items', $request));
+        $this->assertSame($after, $count());
+        $this->assertSame(2, $this->data('undo_scaffold', ['courseid' => $id, 'logid' => $first['logid']])['activities']);
+        $again = $this->data('scaffold_items', $request);
+        $this->assertNotSame($first['logid'], $again['logid']);
+        $this->assertSame($after, $count());
+        $this->data('undo_scaffold', ['courseid' => $id, 'logid' => $again['logid']]);
         $this->assertSame(2, $this->data('undo_scaffold', ['courseid' => $id, 'logid' => $result['logid']])['activities']);
 
         $pattern = $this->data('prepare_blueprint', [

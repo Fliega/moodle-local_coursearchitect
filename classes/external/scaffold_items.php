@@ -51,6 +51,7 @@ class scaffold_items extends external_api {
             'source' => new external_value(PARAM_ALPHA, 'pattern, outline, import, library, course or ai'),
             'hidden' => new external_value(PARAM_BOOL, 'Whether new items stay hidden from students', VALUE_DEFAULT, true),
             'linkquestions' => new external_value(PARAM_BOOL, 'Whether questions are added to their quiz', VALUE_DEFAULT, true),
+            'requestid' => new external_value(PARAM_ALPHANUM, 'Id of the request. A repetition adds nothing', VALUE_DEFAULT, ''),
         ]);
     }
 
@@ -62,6 +63,7 @@ class scaffold_items extends external_api {
      * @param string $source Where the blueprint came from.
      * @param bool $hidden Whether new items stay hidden.
      * @param bool $linkquestions Whether questions are added to their quiz.
+     * @param string $requestid Id of the request, the same one when it is repeated.
      * @return array
      */
     public static function execute(
@@ -69,7 +71,8 @@ class scaffold_items extends external_api {
         string $blueprint,
         string $source,
         bool $hidden = true,
-        bool $linkquestions = true
+        bool $linkquestions = true,
+        string $requestid = ''
     ): array {
         [
             'courseid' => $courseid,
@@ -77,19 +80,22 @@ class scaffold_items extends external_api {
             'source' => $source,
             'hidden' => $hidden,
             'linkquestions' => $linkquestions,
+            'requestid' => $requestid,
         ] = self::validate_parameters(self::execute_parameters(), [
             'courseid' => $courseid,
             'blueprint' => $blueprint,
             'source' => $source,
             'hidden' => $hidden,
             'linkquestions' => $linkquestions,
+            'requestid' => $requestid,
         ]);
         $course = self::require_course($courseid);
         if (!in_array($source, ['pattern', 'outline', 'import', 'library', 'course', 'ai'], true)) {
             throw new \invalid_parameter_exception('Unknown source');
         }
         $io = new blueprint_io();
-        $result = (new course_scaffolder($course, $hidden, $linkquestions))->scaffold($io->decode($blueprint), $source);
+        $scaffolder = new course_scaffolder($course, $hidden, $linkquestions);
+        $result = $scaffolder->scaffold($io->decode($blueprint), $source, $requestid);
         $result['warnings'] = array_merge($io->get_warnings(), $result['warnings']);
         return $result;
     }

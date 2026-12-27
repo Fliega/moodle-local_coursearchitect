@@ -105,7 +105,7 @@ Figures of version 1.0.2 on Moodle 5.3:
 
 | What | How much |
 | --- | --- |
-| Unit tests | 97 tests with 409 checks, on PostgreSQL and MariaDB, and on Moodle 4.5 |
+| Unit tests | 97 tests with 419 checks, on PostgreSQL and MariaDB, and on Moodle 4.5 |
 | Browser tests | 10 scenarios with 148 steps in Chrome |
 | Trial with realistic data | A course with 300 students; blueprint of a semester with 70 activities added in 4.7 seconds and undone in 9.3 seconds |
 | Largest blueprint | 400 activities with 600 questions, added in 5.5 minutes and undone in 75 seconds |

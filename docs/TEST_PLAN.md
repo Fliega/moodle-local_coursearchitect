@@ -129,9 +129,17 @@ About 15 minutes, as `ca_teacher` in `ARCHEMPTY` with editing on.
   `..._export_course`: refused. Only `ca_tutor` may call `..._run_audit`. (`external_test`)
 - [ ] TP-71 `ca_teacher` names a section of `ARCHTEST` as target while adding to `ARCHEMPTY`: refused, nothing is added.
 - [ ] TP-72 **Slow connection**, 5 seconds for each answer: press **Scaffold Selected into Course** as often as possible until
-  the page has loaded again. Everything is there once.
+  the page has loaded again. Everything is there once. Clear and set a checkbox of the preview meanwhile: the button stays
+  locked.
 - [ ] TP-73 Two windows, both add at the same time: both additions are complete, one after the other.
 - [ ] TP-74 Log out in a second tab, then press the button: the login page appears, nothing is added.
+- [ ] TP-76 **Typed text.** Fill in an outline, a syllabus, or change the preview, log out in a second tab, and select
+  *Preview outline*, *Save* or **Scaffold Selected into Course**: the browser asks before it opens the login page. It does
+  not ask after adding, or when nothing was typed.
+- [ ] TP-77 **Stopped page.** Add something and stop the browser while the page loads again: the drawer says what was added
+  and that the page has to be reloaded.
+- [ ] TP-78 **Lost answer.** Cut the connection after the request was sent, wait, connect again and press the button again
+  with the same selection: the drawer reports the first addition, and everything is there once. (`external_test`)
 - [ ] TP-75 Delete `ARCHEMPTY`: its operations are gone from the table and the report.
 
 ## Real test
