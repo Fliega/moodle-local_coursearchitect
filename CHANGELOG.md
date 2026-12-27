@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.2 (2026-12-26)
+
+- Teachers on a slow connection no longer add everything twice. The button *Scaffold Selected into Course* could be
+  pressed again while the page was loading after the first time.
+- Undo keeps activities to which a teacher has added own questions, exceptions for single students, extensions or access
+  restrictions. Before, a quiz with own questions was deleted without a note.
+- The notes about too many activities or questions name the whole blueprint, not a section or an activity.
+- In narrow browser windows with a visible scroll bar the left edge of the drawer is no longer cut off.
+
 ## 1.0.1 (2026-12-25)
 
 - The health audit page comes back after a login that has expired, without a debugging message.

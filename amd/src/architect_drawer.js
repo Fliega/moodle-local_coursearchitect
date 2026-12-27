@@ -160,6 +160,7 @@ class ArchitectDrawer {
      * Loads the page again and shows a message in the drawer.
      *
      * @param {String} message The message.
+     * @returns {Promise} Never resolved.
      */
     reload(message) {
         // The page is left, so this is never resolved.
@@ -170,6 +171,8 @@ class ArchitectDrawer {
             // The new content is visible without the message as well.
         }
         window.location.reload();
+        // The buttons stay locked until the new page is there. A second click would add everything again.
+        return Promise.race([]);
     }
 
     /**
@@ -275,7 +278,7 @@ class ArchitectDrawer {
             linkquestions: this.root.querySelector('[data-option="linkquestions"]').checked,
         });
         const counts = await getString('counts', COMPONENT, result.counts);
-        this.reload([await getString('scaffolddone', COMPONENT, counts), ...result.warnings].join('\n'));
+        await this.reload([await getString('scaffolddone', COMPONENT, counts), ...result.warnings].join('\n'));
     }
 
     /**
@@ -298,7 +301,7 @@ class ArchitectDrawer {
             if (result.kept) {
                 lines.push(await getString('undokept', COMPONENT, result.kept));
             }
-            this.reload(lines.join('\n'));
+            await this.reload(lines.join('\n'));
         });
     }
 

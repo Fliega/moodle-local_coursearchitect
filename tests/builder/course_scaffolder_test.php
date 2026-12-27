@@ -119,7 +119,9 @@ final class course_scaffolder_test extends \advanced_testcase {
         $course = $this->getDataGenerator()->create_course(['format' => 'social', 'numsections' => 1, 'enablecompletion' => 1]);
         $this->getDataGenerator()->enrol_user($this->teacher->id, $course->id, 'editingteacher');
         if (!course_scaffolder::supports($course)) {
-            $this->markTestSkipped('This format has sections since Moodle 5.0.');
+            // This format has sections since Moodle 5.0.
+            $this->expectExceptionMessage(get_string('error_format', 'local_coursearchitect'));
+            (new course_scaffolder($course))->scaffold($this->blueprint(), 'import');
         }
         $this->assertFalse(course_get_format($course)->can_delete_section(1));
         $before = $DB->count_records('course_sections', ['course' => $course->id]);
@@ -294,17 +296,17 @@ final class course_scaffolder_test extends \advanced_testcase {
     }
 
     /**
-     * The limit of sections of the site is respected.
+     * The limit of sections of the site is respected. Moodle has none since version 5.1.
      */
     public function test_section_limit(): void {
         global $CFG;
-        if ((int)$CFG->branch >= 501) {
-            $this->markTestSkipped('Moodle has no limit of sections since version 5.1.');
-        }
         set_config('maxsections', 2, 'moodlecourse');
-        $this->expectException(\moodle_exception::class);
-        $this->expectExceptionMessage(get_string('error_maxsections', 'local_coursearchitect', 2));
-        (new course_scaffolder($this->course))->scaffold($this->blueprint(), 'import');
+        if ((int)$CFG->branch < 501) {
+            $this->expectException(\moodle_exception::class);
+            $this->expectExceptionMessage(get_string('error_maxsections', 'local_coursearchitect', 2));
+        }
+        $result = (new course_scaffolder($this->course))->scaffold($this->blueprint(), 'import');
+        $this->assertSame(2, $result['counts']['sections']);
     }
 
     /**
@@ -374,6 +376,53 @@ final class course_scaffolder_test extends \advanced_testcase {
         );
         $this->module('page');
         $this->module('assign');
+    }
+
+    /**
+     * Undo keeps activities to which a teacher has added something without editing their settings.
+     */
+    public function test_undo_keeps_additions(): void {
+        global $CFG, $DB;
+        require_once($CFG->dirroot . '/mod/quiz/locallib.php');
+        $items = [];
+        foreach (['Untouched', 'Own question', 'Random', 'Dates'] as $name) {
+            $items[] = ['type' => 'quiz', 'name' => $name, 'questions' => [
+                ['type' => 'shortanswer', 'text' => "Draft of $name", 'answers' => ['a']],
+            ]];
+        }
+        foreach (['Report', 'Extension', 'Plain'] as $name) {
+            $items[] = ['type' => 'assign', 'name' => $name];
+        }
+        $items[] = ['type' => 'page', 'name' => 'Restricted', 'content' => 'Text'];
+        $blueprint = (new blueprint_io())->normalise(['sections' => [['name' => 'Week 1', 'activities' => $items]]]);
+        $logid = (new course_scaffolder($this->course))->scaffold($blueprint, 'import')['logid'];
+
+        $student = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+        $quizzes = $DB->get_records_menu('quiz', [], '', 'name, id');
+        $assigns = $DB->get_records_menu('assign', [], '', 'name, id');
+        $generator = $this->getDataGenerator()->get_plugin_generator('core_question');
+        $cm = get_coursemodule_from_instance('quiz', $quizzes['Own question']);
+        $category = $generator->create_question_category(['contextid' => \context_module::instance($cm->id)->id]);
+        $question = $generator->create_question('truefalse', null, ['category' => $category->id]);
+        $quiz = $DB->get_record('quiz', ['id' => $cm->instance]);
+        $quiz->cmid = $cm->id;
+        quiz_add_quiz_question($question->id, $quiz);
+        $DB->delete_records('question_references', [
+            'itemid' => $DB->get_field('quiz_slots', 'id', ['quizid' => $quizzes['Random']]), 'component' => 'mod_quiz',
+        ]);
+        $DB->insert_record('quiz_overrides', ['quiz' => $quizzes['Dates'], 'userid' => $student->id, 'timeclose' => 9]);
+        $DB->insert_record('assign_overrides', ['assignid' => $assigns['Report'], 'userid' => $student->id, 'duedate' => 9]);
+        $DB->insert_record('assign_user_flags', [
+            'assignment' => $assigns['Extension'], 'userid' => $student->id, 'extensionduedate' => 9,
+        ]);
+        $page = $this->module('page');
+        $DB->set_field('course_modules', 'availability', '{"op":"&","c":[],"showc":[]}', ['id' => $page->id]);
+
+        (new undo_manager($this->course))->undo($logid);
+        $names = array_merge($DB->get_fieldset('quiz', 'name', []), $DB->get_fieldset('assign', 'name', []));
+        sort($names);
+        $this->assertSame(['Dates', 'Extension', 'Own question', 'Random', 'Report'], $names);
+        $this->assertTrue($DB->record_exists('page', ['name' => 'Restricted']));
     }
 
     /**
