@@ -142,6 +142,9 @@ class course_scaffolder {
                 'rubrics' => $this->rubrics,
                 'questions' => count($this->created['questionids']),
             ];
+            if (self::follows_completion($this->course) && !(new \completion_info($this->course))->is_enabled()) {
+                $this->warnings[] = get_string('emptypath', 'local_coursearchitect');
+            }
             $logid = operation_log::add(
                 (int)$this->course->id,
                 operation_log::SCAFFOLD,
@@ -157,9 +160,6 @@ class course_scaffolder {
             }
         }
         rebuild_course_cache((int)$this->course->id, true);
-        if (self::follows_completion($this->course) && !(new \completion_info($this->course))->is_enabled()) {
-            $this->warnings[] = get_string('emptypath', 'local_coursearchitect');
-        }
         course_scaffolded::create([
             'context' => $this->context,
             'objectid' => $logid,

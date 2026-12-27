@@ -244,6 +244,7 @@ $string['scope_site'] = 'All teachers on this site';
 $string['sectionfailed'] = 'This section could not be drafted.';
 $string['sectionnumbered'] = 'Section {$a}';
 $string['sectiontitle'] = 'Section title';
+$string['sessionhint'] = 'If your session has ended, the buttons on this page stay locked. Copy your text, then reload the page and log in again.';
 $string['setting_activityminutes'] = 'Minutes per activity';
 $string['setting_activityminutes_desc'] = 'Time students need for one activity, without reading its text. One type per line, for example "quiz=30". A time limit set in a quiz is used instead. Types that are not listed count as 0.';
 $string['setting_ai_desc'] = 'AI drafts use the AI subsystem of Moodle. They appear when a provider for the action "Generate text" is set up. No other service is contacted.';

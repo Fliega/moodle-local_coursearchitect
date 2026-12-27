@@ -135,11 +135,13 @@ About 15 minutes, as `ca_teacher` in `ARCHEMPTY` with editing on.
 - [ ] TP-74 Log out in a second tab, then press the button: the login page appears, nothing is added.
 - [ ] TP-76 **Typed text.** Fill in an outline, a syllabus, or change the preview, log out in a second tab, and select
   *Preview outline*, *Save* or **Scaffold Selected into Course**: the browser asks before it opens the login page. It does
-  not ask after adding, or when nothing was typed.
+  not ask after adding, or when nothing was typed. Stay on the page: the text is still there, and a note says to copy it and
+  to reload the page.
 - [ ] TP-77 **Stopped page.** Add something and stop the browser while the page loads again: the drawer says what was added
   and that the page has to be reloaded.
 - [ ] TP-78 **Lost answer.** Cut the connection after the request was sent, wait, connect again and press the button again
-  with the same selection: the drawer reports the first addition, and everything is there once. (`external_test`)
+  with the same selection: the drawer reports the first addition with the same notes, and everything is there once.
+  (`external_test`)
 - [ ] TP-75 Delete `ARCHEMPTY`: its operations are gone from the table and the report.
 
 ## Real test

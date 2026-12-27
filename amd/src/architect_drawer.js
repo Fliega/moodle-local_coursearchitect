@@ -65,7 +65,7 @@ class ArchitectDrawer {
         this.listen();
         // Needed at a moment when the page is being left.
         prefetchTemplates([`${COMPONENT}/alert`]);
-        prefetchStrings(COMPONENT, ['reloadhint']);
+        prefetchStrings(COMPONENT, ['reloadhint', 'sessionhint']);
         if (this.trigger) {
             // Clicks before this point would be lost.
             this.trigger.disabled = false;
@@ -128,12 +128,23 @@ class ArchitectDrawer {
             if (this.dirty) {
                 event.preventDefault();
                 event.returnValue = '';
+                // Runs once the question is answered, so only if somebody stays.
+                setTimeout(() => this.stayed(), 1000);
             }
         });
         this.root.addEventListener('click', (event) => {
             const button = event.target.closest('button[data-action]');
             actions[button?.dataset.action]?.(button);
         });
+    }
+
+    /**
+     * Explains a locked button after somebody has stayed. Moodle does not answer a request that found the session ended.
+     */
+    async stayed() {
+        if (this.drafting || this.root.hasAttribute('aria-busy')) {
+            await this.alert('warning', await getString('sessionhint', COMPONENT));
+        }
     }
 
     /**
