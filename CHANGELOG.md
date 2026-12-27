@@ -12,6 +12,7 @@
   restrictions. Before, a quiz with own questions was deleted without a note.
 - The notes about too many activities or questions name the whole blueprint, not a section or an activity.
 - In narrow browser windows with a visible scroll bar the left edge of the drawer is no longer cut off.
+- The select boxes of the drawer have a border and the same size as the other fields on Moodle 4.5.
 
 ## 1.0.1 (2026-12-25)
 

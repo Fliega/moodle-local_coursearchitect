@@ -70,6 +70,7 @@ About 15 minutes, as `ca_teacher` in `ARCHEMPTY` with editing on.
 - [ ] TP-09 `ca_tutor` finds *Course health audit* in the navigation of `ARCHTEST`, but no button for the drawer.
 - [ ] TP-10 `ca_s1` sees neither.
 - [ ] TP-11 The drawer at 390 pixels and in dark mode: nothing is cut off, every text is readable.
+- [ ] TP-12 The drawer on Moodle 4.5, with a preview: *Add to* and *Available to* look like the other fields.
 
 ## Blueprint builder
 
