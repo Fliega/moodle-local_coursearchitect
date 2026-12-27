@@ -33,6 +33,9 @@ vendor/bin/phpunit --testsuite local_coursearchitect_testsuite
 php admin/tool/behat/cli/run.php --tags=@local_coursearchitect
 ```
 
+The [test plan](docs/TEST_PLAN.md) has the test data and the cases to go through by hand. A fixed fault adds or changes a
+case there.
+
 ## License
 
 Contributions are accepted under the GNU General Public License v3 or later, the license of this project.

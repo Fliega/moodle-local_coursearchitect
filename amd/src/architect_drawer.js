@@ -25,6 +25,7 @@
 import {getString, getStrings} from 'core/str';
 import {saveCancelPromise} from 'core/notification';
 import Pending from 'core/pending';
+import {prefetchStrings, prefetchTemplates} from 'core/prefetch';
 import Templates from 'core/templates';
 import AiDrafter from 'local_coursearchitect/ai_drafter';
 import BlueprintBuilder from 'local_coursearchitect/blueprint_builder';
@@ -50,6 +51,7 @@ class ArchitectDrawer {
         this.contextid = Number(root.dataset.contextid);
         this.maxbytes = Number(root.dataset.maxbytes);
         this.source = '';
+        this.dirty = false;
         this.trigger = document.querySelector('[data-action="lca-toggle"]');
         this.tree = new PreviewTree(this.region('tree'), () => this.updateCounts());
 
@@ -61,6 +63,9 @@ class ArchitectDrawer {
             new HealthAudit(audit, this);
         }
         this.listen();
+        // Needed at a moment when the page is being left.
+        prefetchTemplates([`${COMPONENT}/alert`]);
+        prefetchStrings(COMPONENT, ['reloadhint', 'sessionhint']);
         if (this.trigger) {
             // Clicks before this point would be lost.
             this.trigger.disabled = false;
@@ -113,10 +118,33 @@ class ArchitectDrawer {
             'lca-undo': (button) => this.undo(button),
             'lca-retry': (button) => this.drafter?.retry(Number(button.dataset.index)),
         };
+        this.root.addEventListener('input', (event) => {
+            if (event.target.matches('textarea') || this.region('tree').contains(event.target)) {
+                this.dirty = true;
+            }
+        });
+        // Also asked when Moodle opens the login page, because the session has ended.
+        window.addEventListener('beforeunload', (event) => {
+            if (this.dirty) {
+                event.preventDefault();
+                event.returnValue = '';
+                // Runs once the question is answered, so only if somebody stays.
+                setTimeout(() => this.stayed(), 1000);
+            }
+        });
         this.root.addEventListener('click', (event) => {
             const button = event.target.closest('button[data-action]');
             actions[button?.dataset.action]?.(button);
         });
+    }
+
+    /**
+     * Explains a locked button after somebody has stayed. Moodle does not answer a request that found the session ended.
+     */
+    async stayed() {
+        if (this.drafting || this.root.hasAttribute('aria-busy')) {
+            await this.alert('warning', await getString('sessionhint', COMPONENT));
+        }
     }
 
     /**
@@ -160,6 +188,7 @@ class ArchitectDrawer {
      * Loads the page again and shows a message in the drawer.
      *
      * @param {String} message The message.
+     * @returns {Promise} Never resolved.
      */
     reload(message) {
         // The page is left, so this is never resolved.
@@ -169,7 +198,11 @@ class ArchitectDrawer {
         } catch {
             // The new content is visible without the message as well.
         }
+        // Seen when the page takes long, or when somebody stops it.
+        getString('reloadhint', COMPONENT).then((hint) => this.alert('success', `${message}\n${hint}`)).catch(() => null);
         window.location.reload();
+        // The buttons stay locked until the new page is there. A second click would add everything again.
+        return Promise.race([]);
     }
 
     /**
@@ -220,7 +253,8 @@ class ArchitectDrawer {
         this.region('linkquestions').hidden = !counts.quizquestions;
         this.root.querySelectorAll('[data-action="lca-scaffold"], [data-action="lca-download"], [data-action="lca-save"]')
             .forEach((button) => {
-                button.disabled = !counts.sections || this.drafting;
+                const locked = this.inserting && button.dataset.action === 'lca-scaffold';
+                button.disabled = !counts.sections || this.drafting || locked;
             });
         const text = await getString('counts', COMPONENT, counts);
         this.region('counts').textContent = await getString('readytoinsert', COMPONENT, text);
@@ -266,16 +300,38 @@ class ArchitectDrawer {
      * Creates the selected items.
      */
     async scaffold() {
-        this.say(await getString('scaffolding', COMPONENT));
-        const result = await scaffoldItems({
-            courseid: this.courseid,
-            blueprint: JSON.stringify(this.tree.selection()),
-            source: this.source,
-            hidden: this.root.querySelector('[data-option="hidden"]').checked,
-            linkquestions: this.root.querySelector('[data-option="linkquestions"]').checked,
-        });
-        const counts = await getString('counts', COMPONENT, result.counts);
-        this.reload([await getString('scaffolddone', COMPONENT, counts), ...result.warnings].join('\n'));
+        // A change of the selection must not unlock the button while the server works.
+        this.inserting = true;
+        try {
+            this.say(await getString('scaffolding', COMPONENT));
+            const args = {
+                courseid: this.courseid,
+                blueprint: JSON.stringify(this.tree.selection()),
+                source: this.source,
+                hidden: this.root.querySelector('[data-option="hidden"]').checked,
+                linkquestions: this.root.querySelector('[data-option="linkquestions"]').checked,
+            };
+            const result = await scaffoldItems({...args, requestid: this.requestId(JSON.stringify(args))});
+            const counts = await getString('counts', COMPONENT, result.counts);
+            this.dirty = false;
+            await this.reload([await getString('scaffolddone', COMPONENT, counts), ...result.warnings].join('\n'));
+        } finally {
+            this.inserting = false;
+        }
+    }
+
+    /**
+     * An id for a request. The same request gets the same id again, so that the server can tell a repetition after a lost answer.
+     *
+     * @param {String} content What is requested.
+     * @returns {String}
+     */
+    requestId(content) {
+        if (this.last?.content !== content) {
+            const id = Array.from(window.crypto.getRandomValues(new Uint32Array(4)), (part) => part.toString(36)).join('');
+            this.last = {content, id};
+        }
+        return this.last.id;
     }
 
     /**
@@ -298,7 +354,7 @@ class ArchitectDrawer {
             if (result.kept) {
                 lines.push(await getString('undokept', COMPONENT, result.kept));
             }
-            this.reload(lines.join('\n'));
+            await this.reload(lines.join('\n'));
         });
     }
 
@@ -317,6 +373,7 @@ class ArchitectDrawer {
             blueprint: JSON.stringify(this.tree.selection()),
             scope: this.region('save-scope').value,
         });
+        this.dirty = false;
         // The list is loaded again when it is opened.
         this.region('library').open = false;
         await this.alert('success', await getString('blueprintsaved', COMPONENT));
@@ -327,6 +384,7 @@ class ArchitectDrawer {
      */
     download() {
         const blueprint = this.tree.selection();
+        this.dirty = false;
         // Ids of course sections have no meaning in another course.
         blueprint.sections = blueprint.sections.map((section) => ({...section, target: 0}));
         const text = JSON.stringify(blueprint, (key, value) => (key === 'selected' ? undefined : value), 2);

@@ -45,6 +45,13 @@ class undo_manager {
         'forum' => 'SELECT 1 FROM {forum_discussions} WHERE forum = :id AND forum = :id2',
     ];
 
+    /** @var string[] Queries that find settings a teacher has added, by activity type. They do not touch the time of a change. */
+    private const ADDITIONS = [
+        'assign' => 'SELECT 1 FROM {assign_overrides} WHERE assignid = :id
+                      UNION SELECT 1 FROM {assign_user_flags} WHERE assignment = :id2 AND extensionduedate > 0',
+        'quiz' => 'SELECT 1 FROM {quiz_overrides} WHERE quiz = :id AND quiz = :id2',
+    ];
+
     /** @var \context_course The context of the course. */
     private readonly \context_course $context;
 
@@ -80,6 +87,7 @@ class undo_manager {
             $unchanged = array_filter(
                 $modules,
                 fn(\stdClass $module): bool => !$this->changed($module, (int)$log->timecreated)
+                    && !$this->extended($module, $summary['questionids'] ?? [])
             );
             $this->refuse_with_userdata($unchanged);
             \core_php_time_limit::raise(600);
@@ -169,6 +177,38 @@ class undo_manager {
               WHERE a.contextid = :contextid AND d.timemodified > :time',
             ['contextid' => \context_module::instance($module->id)->id, 'time' => $time]
         );
+    }
+
+    /**
+     * Whether a teacher has added own questions, overrides, extensions or restrictions to an activity.
+     *
+     * @param \stdClass $module The activity.
+     * @param int[] $questionids The questions of the scaffold.
+     * @return bool
+     */
+    private function extended(\stdClass $module, array $questionids): bool {
+        global $DB;
+        if ((string)$DB->get_field('course_modules', 'availability', ['id' => $module->id]) !== '') {
+            return true;
+        }
+        $sql = self::ADDITIONS[$module->modname] ?? null;
+        if ($sql && $DB->record_exists_sql($sql, ['id' => $module->instance, 'id2' => $module->instance])) {
+            return true;
+        }
+        if ($module->modname !== 'quiz') {
+            return false;
+        }
+        [$insql, $params] = $DB->get_in_or_equal($questionids, SQL_PARAMS_QM, 'param', true, 0);
+        $entries = $DB->get_fieldset_select('question_versions', 'questionbankentryid', "questionid $insql", $params);
+        $slots = $DB->get_records_sql_menu(
+            "SELECT s.id, r.questionbankentryid
+               FROM {quiz_slots} s
+          LEFT JOIN {question_references} r ON r.itemid = s.id AND r.component = 'mod_quiz' AND r.questionarea = 'slot'
+              WHERE s.quizid = :quizid",
+            ['quizid' => $module->instance]
+        );
+        // A slot without a reference draws a random question.
+        return (bool)array_diff(array_map('intval', $slots), array_map('intval', $entries));
     }
 
     /**

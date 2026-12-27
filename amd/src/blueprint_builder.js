@@ -120,6 +120,7 @@ export default class BlueprintBuilder {
             this.drawer.fail({message: await getString('error_filesize', 'local_coursearchitect')});
         } else {
             form.elements.outline.value = await file.text();
+            this.drawer.dirty = true;
             this.drawer.say(await getString('fileread', 'local_coursearchitect', file.name));
         }
         form.elements.file.value = '';

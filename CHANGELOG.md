@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.2 (2026-12-26)
+
+- Teachers on a slow connection no longer add everything twice. The button *Scaffold Selected into Course* could be
+  pressed again while the page was loading after the first time, and also by changing the selection meanwhile. When the
+  answer of the server gets lost, pressing the button again reports what was added instead of adding it once more.
+- When the page does not load again after adding, a message says that it has to be reloaded.
+- The browser asks before a typed syllabus or outline, or a changed preview, is lost, for example when the session has ended
+  and Moodle opens the login page. Whoever stays is told why the button is locked, and to copy the text and reload the page.
+- Undo keeps activities to which a teacher has added own questions, exceptions for single students, extensions or access
+  restrictions. Before, a quiz with own questions was deleted without a note.
+- The notes about too many activities or questions name the whole blueprint, not a section or an activity.
+- In narrow browser windows with a visible scroll bar the left edge of the drawer is no longer cut off.
+- The select boxes of the drawer have a border and the same size as the other fields on Moodle 4.5.
+
 ## 1.0.1 (2026-12-25)
 
 - The health audit page comes back after a login that has expired, without a debugging message.

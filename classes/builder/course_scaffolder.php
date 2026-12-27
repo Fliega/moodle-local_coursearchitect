@@ -103,9 +103,10 @@ class course_scaffolder {
      *
      * @param array $blueprint The blueprint as returned by blueprint_io::normalise().
      * @param string $source Where it came from, for the log.
+     * @param string $requestid Id of the request. If it was carried out before, its result is returned and nothing is added.
      * @return array Log id, numbers of created items and warnings.
      */
-    public function scaffold(array $blueprint, string $source): array {
+    public function scaffold(array $blueprint, string $source, string $requestid = ''): array {
         require_capability('moodle/course:update', $this->context);
         require_capability('moodle/course:manageactivities', $this->context);
         if (!self::supports($this->course)) {
@@ -113,7 +114,8 @@ class course_scaffolder {
         }
         return course_lock::run(
             'course' . $this->course->id,
-            fn(): array => $this->create_all($blueprint, $source)
+            fn(): array => operation_log::repeated((int)$this->course->id, $requestid)
+                ?? $this->create_all($blueprint, $source, $requestid)
         );
     }
 
@@ -122,9 +124,10 @@ class course_scaffolder {
      *
      * @param array $blueprint The blueprint.
      * @param string $source Where it came from.
+     * @param string $requestid Id of the request.
      * @return array
      */
-    private function create_all(array $blueprint, string $source): array {
+    private function create_all(array $blueprint, string $source, string $requestid): array {
         global $DB;
         \core_php_time_limit::raise(600);
         raise_memory_limit(MEMORY_EXTRA);
@@ -139,10 +142,13 @@ class course_scaffolder {
                 'rubrics' => $this->rubrics,
                 'questions' => count($this->created['questionids']),
             ];
+            if (self::follows_completion($this->course) && !(new \completion_info($this->course))->is_enabled()) {
+                $this->warnings[] = get_string('emptypath', 'local_coursearchitect');
+            }
             $logid = operation_log::add(
                 (int)$this->course->id,
                 operation_log::SCAFFOLD,
-                ['source' => $source, 'counts' => $counts] + $this->created
+                ['source' => $source, 'counts' => $counts, 'request' => $requestid, 'warnings' => $this->warnings] + $this->created
             );
             $transaction->allow_commit();
         } catch (\Throwable $e) {
@@ -154,9 +160,6 @@ class course_scaffolder {
             }
         }
         rebuild_course_cache((int)$this->course->id, true);
-        if (self::follows_completion($this->course) && !(new \completion_info($this->course))->is_enabled()) {
-            $this->warnings[] = get_string('emptypath', 'local_coursearchitect');
-        }
         course_scaffolded::create([
             'context' => $this->context,
             'objectid' => $logid,

@@ -41,8 +41,8 @@ provider in the AI subsystem of Moodle.
 - For each section, a choice between a new section and an existing one. Texts that teachers have written there are kept
 - New content is hidden from students by default
 - All items are created in one transaction: if one of them fails, the course stays as it was
-- Undo of the last own addition for 24 hours. Items that were changed since are kept, and nothing is removed if students
-  have already worked with one of the unchanged items
+- Undo of the last own addition for 24 hours. Items that were changed since, or got own questions, exceptions or access
+  restrictions, are kept, and nothing is removed if students have already worked with one of the unchanged items
 
 ### AI drafts
 
@@ -83,7 +83,7 @@ The audit is available in the drawer and as a page in the course navigation. It 
 | PHP | 8.1 or later, as required by the Moodle release |
 | Databases | PostgreSQL and MariaDB (tested), MySQL |
 | Course formats | All formats with sections, see [Course formats](#course-formats) |
-| Release | 1.0.1 (stable) |
+| Release | 1.0.2 (stable) |
 | Dependencies | None. Optional: a provider for the AI action "Generate text" |
 
 ### Course formats
@@ -98,6 +98,23 @@ Pathway Map shows students only activities with completion tracking. In these co
 completion condition, also if the blueprint has none, the drawer warns if completion tracking is switched off for the
 course, and the health audit lists the items that students do not see on their path. Descriptions of sections are not
 part of the path.
+
+## Quality
+
+Figures of version 1.0.2 on Moodle 5.3:
+
+| What | How much |
+| --- | --- |
+| Unit tests | 97 tests with 421 checks, on PostgreSQL and MariaDB, and on Moodle 4.5 |
+| Browser tests | 10 scenarios with 148 steps in Chrome |
+| Trial with realistic data | A course with 300 students; blueprint of a semester with 70 activities added in 4.7 seconds and undone in 9.3 seconds |
+| Largest blueprint | 400 activities with 600 questions, added in 5.5 minutes and undone in 75 seconds |
+| Simultaneous use | Three blueprints added to one course at the same moment, all complete |
+| AI drafts | Outline and one section with a local model (Qwen 2.5, 7B), 17 and 25 seconds |
+
+The time for a blueprint grows faster than the number of activities, because Moodle does more work for each new activity
+in a full course. Commercial AI providers were not tried. The figures do not replace a trial on your own site. The
+[test plan](docs/TEST_PLAN.md) describes how to repeat the tests.
 
 ## Installation
 
@@ -223,6 +240,7 @@ names start with `local_coursearchitect_`.
 - Questions, bug reports and feature requests: [SUPPORT.md](SUPPORT.md)
 - Security problems: [SECURITY.md](SECURITY.md)
 - Development and pull requests: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Tests: [test plan](docs/TEST_PLAN.md)
 - Version history: [CHANGELOG.md](CHANGELOG.md)
 
 ## License

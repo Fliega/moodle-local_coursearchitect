@@ -26,6 +26,7 @@
 namespace local_coursearchitect\external;
 
 use core_external\external_api;
+use local_coursearchitect\builder\course_scaffolder;
 
 /**
  * Tests for the web services.
@@ -101,7 +102,31 @@ final class external_test extends \advanced_testcase {
         $export = $this->data('export_course', ['courseid' => $id]);
         $this->assertCount(2, json_decode($export['blueprint'], true)['sections'][0]['activities']);
         $this->assertSame(0, $this->data('run_audit', ['courseid' => $id])['errors']);
+
+        // The same request once more, after a lost answer, adds nothing. Without an id, or after an undo, it does.
+        $request = ['courseid' => $id, 'blueprint' => $outline['blueprint'], 'source' => 'outline', 'requestid' => 'k3f9'];
+        $count = static fn(): int => count(get_fast_modinfo($id)->get_cms());
+        $first = $this->data('scaffold_items', $request);
+        $after = $count();
+        $this->assertSame($first, $this->data('scaffold_items', $request));
+        $this->assertSame($after, $count());
+        $this->assertSame(2, $this->data('undo_scaffold', ['courseid' => $id, 'logid' => $first['logid']])['activities']);
+        $again = $this->data('scaffold_items', $request);
+        $this->assertNotSame($first['logid'], $again['logid']);
+        $this->assertSame($after, $count());
+        $this->data('undo_scaffold', ['courseid' => $id, 'logid' => $again['logid']]);
         $this->assertSame(2, $this->data('undo_scaffold', ['courseid' => $id, 'logid' => $result['logid']])['activities']);
+
+        // The answer to a repetition has the note about the course as well. Only the name of the format counts here.
+        $path = $this->getDataGenerator()->create_course(['numsections' => 0, 'enablecompletion' => 0]);
+        $this->getDataGenerator()->enrol_user($GLOBALS['USER']->id, $path->id, 'editingteacher');
+        $path->format = 'pathway';
+        $scaffolder = static fn(): course_scaffolder => new course_scaffolder($path);
+        $first = $scaffolder()->scaffold($blueprint, 'outline', 'k3f9');
+        $this->assertContains(get_string('emptypath', 'local_coursearchitect'), $first['warnings']);
+        $this->assertSame($first, $scaffolder()->scaffold($blueprint, 'outline', 'k3f9'));
+        // Moodle reports that the format is not installed.
+        $this->resetDebugging();
 
         $pattern = $this->data('prepare_blueprint', [
             'courseid' => $id,
