@@ -1,4 +1,4 @@
-# Listing for the Moodle plugins directory
+# Listing for the Moodle Marketplace
 
 ## Name
 
@@ -6,65 +6,65 @@ Course Architect: course templates, rubrics and audit
 
 ## Short summary
 
-Course templates and course checks for Moodle 4.5 to 5.3: teachers preview a whole course structure, add sections, assignments with rubrics and quizzes in one step, and find gaps in accessibility, grading and workload.
+Build a Moodle course from a text outline, template or syllabus: preview sections, pages, assignments with rubrics, quizzes and forums, then add them in one step. Also checks courses for accessibility and workload. Moodle 4.5 to 5.3.
 
 ## Description
 
-A new semester course often starts with an empty page and dozens of forms: one for every page, assignment, forum and quiz. Whether the result is accessible and the workload is fair is usually noticed when students complain. Course Architect helps at both points, on the course page itself.
+Week 1: Cells
 
-### Plan first, then add
+- Page: Parts of a cell
+- Assignment: Microscope report
+- Quiz: Cell quiz
+- Forum: Questions about cells
 
-In editing mode, a button opens a panel beside the course. The teacher starts from one of four patterns (flipped classroom, science and engineering lab, case study seminar, compliance training), from a simple text outline, or from a saved plan. An existing course can also be exported as a plan, without student data.
+You probably have a plan like this for your next course, in a document or on paper. Moodle wants a form for every line of it.
 
-The preview lists every section, activity, rubric and question. The teacher
+Course Architect reads the plan instead. It is a tool for teachers and course designers, on the course page itself. Paste the outline, and you see the sections and activities it would make. Change a title, untick the forum, choose whether the week becomes a new section or goes into one you have. Then add everything with one button.
 
-- ticks what should be created and changes titles
-- decides whether content goes into a new or an existing section
-- keeps new content hidden from students, which is the default
+**What you have after the button**
 
-The selected items are created together. If one fails, none is added. The last addition can be undone for 24 hours, unless students have already worked with it.
+For these five lines: a section, a page with headings to fill in, an assignment, a quiz still without questions and the forum, if you kept it. If you wish, the assignment starts with a simple rubric. Students see nothing yet, because new content is hidden until you show it.
 
-Everything created is standard Moodle content and stays if the plugin is uninstalled. Questions arrive as drafts, so a teacher has to approve them before students can answer them.
+These are ordinary Moodle activities. They stay if you remove the plugin one day. If one of them cannot be created, none is, so you never have half a course.
 
-### Check a course
+**Too early?**
 
-The Health Audit reads the course and changes nothing. It reports:
+You can undo your last addition for 24 hours. What somebody has changed in the meantime is kept. If students have already worked with one of the other items, nothing is removed.
 
-- missing alternative texts, skipped heading levels, unclear link texts and tables without headers
-- assignments without a rubric or marking guide, and activities without completion conditions
-- an estimate of reading and working time for each section, with a mark where it is high
+**Other ways to start**
 
-Each finding links to the form where it can be corrected. The audit also works well for courses that were built without this plugin.
+There are four patterns: flipped classroom, science lab, case study seminar and compliance training. You can also save a plan and share it with your department, or export the structure of a course and use it in another one, even on another Moodle site. Student data is never part of it.
 
-### Share plans in a faculty
+If your site has an AI provider, it can draft a plan from your syllabus. You do not need this for anything else. The draft goes through the same preview. Its questions arrive as drafts, and Moodle does not start a quiz with them until you have read them and set them to ready.
 
-Plans can be saved for yourself, shared in a course category or offered to the whole site, for example as a common structure for all laboratory courses. They can also be moved between Moodle sites as JSON files.
+**For a course you already have**
 
-### Roles
+The health audit looks for pictures without a description, headings in the wrong order, links that only say "click here", assignments without a rubric and activities without a completion condition. It also estimates how many hours each week takes. That is a rough figure from word counts and fixed minutes, such as 30 for a quiz. The audit changes nothing; each finding has a link to the form where you can.
 
-Editing teachers and managers can add content and use AI drafts. Non-editing teachers can only view the audit. Course creators and managers can share plans. The usual Moodle rights still apply: a person who may not add quizzes gets the other items and a note. Students see no part of the plugin.
+**How big may the plan be?**
 
-### Setting it up
+On my test server, a semester with 70 activities took about 5 seconds. The largest plan, 400 activities with 600 questions, took more than five minutes, and a web server may stop before that. Add such plans in parts.
 
-1. Install the plugin. It needs no other plugin.
-2. Review the settings under Site administration > Plugins > Local plugins > Course Architect, for example the reading speed and the minutes for each activity type.
-3. Open a course, switch editing mode on and choose Course Architect.
+**What does not fit into a plan**
 
-### Privacy
+Files and pictures, and activities other than pages, assignments, quizzes and forums. When you export a course, its existing questions stay behind. The tool is not available in the Moodle app or in courses with a single activity. I tried the AI drafts only with a local model, not with a commercial provider.
 
-The plugin stores saved plans with their author and a log of what teachers added, with time and item numbers. It stores nothing about students. Log entries are deleted after one year by default. The Privacy API covers both: they can be exported, and private plans and log entries can be deleted. Shared plans stay for the institution, but lose the name of the author.
+**Where is the button?**
 
-### AI drafts, if you want them
+Install the plugin, open a course, turn editing on and choose Course Architect. Editing teachers and managers have it at once, other teachers can only read the audit. There is nothing else to install. It works with all course formats that have sections. If you use the format Pathway Map (format_pathway), new activities always get a completion condition, because that format shows only such activities.
 
-Patterns, outlines and the audit work without AI. If an administrator has set up a provider under Site administration > AI, teachers can paste a syllabus and receive a draft, which goes through the same preview. The pasted text and the section titles are sent to that provider, after the teacher has accepted the AI policy. The plugin adds no names. Drafts can contain errors, and their quality depends on the model. The function can be switched off.
+**What it keeps, and what it sends**
 
-### Limits to know about
+It stores your saved plans and a log of who added what and when; the log is deleted after a year. The Privacy API covers both. About students it stores nothing. Text leaves your site only for an AI draft: what you typed and the titles of the sections go to the provider your site has chosen, after you accepted its policy.
 
-- Plans contain pages, assignments, quizzes, forums and questions. Files, images and other activity types are not included.
-- The audit cannot check uploaded files, videos or the theme, and it does not replace a test with assistive technology.
-- Working time is an estimate from word counts and fixed values.
-- Add very large plans in parts, because several hundred activities can take minutes.
-- Course formats with a single activity and the Moodle App are not supported.
+## Pictures
+
+The first picture is the header drawing of the README as a still PNG. The others are screenshots of a running Moodle, in this order:
+
+1. Course Architect. A typed outline with two weeks becomes a preview with sections, pages, a quiz, an assignment and a forum. One is not ticked. Until the button is pressed, nothing is written.
+2. Course Architect beside a course: a preview of weeks, pages, assignments and quizzes. Each one can be renamed, moved to a section or left out before it is added.
+3. A drafted week about DNA replication with a page, an assignment with rubric and three questions, waiting for the teacher to accept or reject each part.
+4. The course health audit: 5 errors and 89 warnings, such as images without alternative text, each with a link to fix it.
 
 ## Tags
 
