@@ -10,7 +10,7 @@ Build a Moodle course from a text outline, template or syllabus: preview section
 
 ## Description
 
-`Local plugin` `local/coursearchitect`
+`Local plugin [local/coursearchitect]`
 
 You have the plan for your course in a document. Paste it, look at the preview, and Moodle has the sections and activities. Course Architect is a tool on the course page for teachers and course designers, and it needs no other plugin.
 
