@@ -17,7 +17,7 @@
  * Tree with checkboxes in which teachers choose and rename what is created.
  *
  * @module     local_coursearchitect/preview_tree
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  */

@@ -18,7 +18,7 @@
  * Tests for the web services.
  *
  * @package    local_coursearchitect
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  */
@@ -32,7 +32,7 @@ use local_coursearchitect\builder\course_scaffolder;
  * Tests for the web services.
  *
  * @package    local_coursearchitect
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  * @covers     \local_coursearchitect\external\prepare_blueprint
  * @covers     \local_coursearchitect\external\scaffold_items

@@ -51,6 +51,7 @@ To start again, delete the categories and the users whose names start with `ca_`
 | Unit tests | `vendor/bin/phpunit --testsuite local_coursearchitect_testsuite` | no failure, nothing skipped |
 | One test | `vendor/bin/phpunit --filter test_undo_keeps_additions` | no failure |
 | Browser | `php admin/tool/behat/cli/run.php --tags=@local_coursearchitect` | all scenarios pass |
+| JavaScript tests | `node --test 'tests/js/*.test.mjs'` in the folder of the plugin, Node 22.15 or newer | no failure |
 | Code style | `moodle-plugin-ci phpcs --max-warnings 0` | no output |
 | JavaScript, styles | `moodle-plugin-ci grunt --max-lint-warnings 0` | `amd/build` unchanged |
 
@@ -88,17 +89,23 @@ About 15 minutes, as `ca_teacher` in `ARCHEMPTY` with editing on.
 - [ ] TP-22 **Several formats.** Topics, weeks and social add sections and activities. In a single activity course the button
   is not there. (`test_supports`)
 - [ ] TP-23 **Course without the right to add forums or questions:** the rest is added, with a note. (`test_missing_capabilities`)
+- [ ] TP-24 Outline with "Mean & median", "Why a<b matters" and "Reject if p<0.05": the names are complete after adding and
+  after loading the page again. Moodle puts a space behind the "<". (Behat)
+- [ ] TP-25 Section title of 150 characters with "p<0.05": the short name has the "<", the description has all of it.
+  (`outline_parser_test`)
+- [ ] TP-26 Add a section hidden: students see it and its page once the section is shown. (Behat)
 
 ## Undo
 
 - [ ] TP-30 After adding `semester.json`, change a page, add an own question to a quiz, give `ca_s1` more time in another
   one, and set a restriction for an assignment. Undo keeps these four and their sections and removes the rest.
   (`test_undo_keeps_changes`, `test_undo_keeps_additions`)
-- [ ] TP-31 A student has handed in one of the assignments: nothing is removed, and the message names the assignment.
+- [ ] TP-31 A student has handed in one of the assignments: nothing is removed, and the message names the assignment. (Behat)
 - [ ] TP-32 A draft question that another quiz uses stays. (`test_undo_keeps_used_questions`)
-- [ ] TP-33 `ca_second` cannot undo what `ca_teacher` has added.
+- [ ] TP-33 `ca_second` cannot undo what `ca_teacher` has added. (Behat)
 - [ ] TP-34 After 24 hours the button is gone. (`test_undo_owner_and_time`)
 - [ ] TP-35 The question bank with the empty category "Course Architect Drafts - Review Required" stays after an undo.
+- [ ] TP-36 Press *Undo* twice quickly: one question appears, and *Cancel* removes nothing. (`drawer.test.mjs`)
 
 ## Saved blueprints
 
@@ -116,6 +123,10 @@ About 15 minutes, as `ca_teacher` in `ARCHEMPTY` with editing on.
 - [ ] TP-54 Switch the model off: a message appears, the syllabus is still in the field, the section can be requested again.
 - [ ] TP-55 During a draft, open another page in a second tab: it does not wait for the model.
 - [ ] TP-56 *AI requests per hour* at 2: the third request is refused with a message. (`syllabus_parser_test`)
+- [ ] TP-57 Preview an outline while sections are being drafted: it stays as it is. (`drawer.test.mjs`)
+- [ ] TP-58 *Try again* for a failed section while the next one is being drafted: all are complete at the end.
+  (`drawer.test.mjs`)
+- [ ] TP-59 Syllabus with "if a<b then swap": the sentences behind it are in the drafted page. (`syllabus_parser_test`)
 
 ## Health audit
 
@@ -143,6 +154,8 @@ About 15 minutes, as `ca_teacher` in `ARCHEMPTY` with editing on.
 - [ ] TP-78 **Lost answer.** Cut the connection after the request was sent, wait, connect again and press the button again
   with the same selection: the drawer reports the first addition with the same notes, and everything is there once.
   (`external_test`)
+- [ ] TP-79 Switch the network off for *Preview outline*, *Save blueprint* and *Run health audit*: a message each time, the
+  text stays, and the button works again. (`drawer.test.mjs` for the preview)
 - [ ] TP-75 Delete `ARCHEMPTY`: its operations are gone from the table and the report.
 
 ## Real test

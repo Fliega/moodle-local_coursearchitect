@@ -18,7 +18,7 @@
  * Creates the courses, the people and the blueprint files of the test plan (docs/TEST_PLAN.md). For test sites only.
  *
  * @package    local_coursearchitect
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  */

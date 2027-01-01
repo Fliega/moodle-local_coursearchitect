@@ -17,7 +17,7 @@
  * Runs the audit and shows the report.
  *
  * @module     local_coursearchitect/health_audit
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  */

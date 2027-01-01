@@ -17,7 +17,7 @@
  * Drawer of the course page: opening, tabs, preview and the actions in the footer.
  *
  * @module     local_coursearchitect/architect_drawer
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  */
@@ -65,7 +65,7 @@ class ArchitectDrawer {
         this.listen();
         // Needed at a moment when the page is being left.
         prefetchTemplates([`${COMPONENT}/alert`]);
-        prefetchStrings(COMPONENT, ['reloadhint', 'sessionhint']);
+        prefetchStrings(COMPONENT, ['error_connection', 'reloadhint', 'sessionhint']);
         if (this.trigger) {
             // Clicks before this point would be lost.
             this.trigger.disabled = false;
@@ -116,7 +116,7 @@ class ArchitectDrawer {
             'lca-download': () => this.download(),
             'lca-save': (button) => this.work(button, () => this.save()),
             'lca-undo': (button) => this.undo(button),
-            'lca-retry': (button) => this.drafter?.retry(Number(button.dataset.index)),
+            'lca-retry': (button) => this.drafter?.retry(button),
         };
         this.root.addEventListener('input', (event) => {
             if (event.target.matches('textarea') || this.region('tree').contains(event.target)) {
@@ -233,6 +233,9 @@ class ArchitectDrawer {
      * @param {String} source Where the blueprint came from.
      */
     async show(data, source) {
+        if (source !== 'ai') {
+            this.drafter?.cancel();
+        }
         this.source = source;
         this.region('alert').replaceChildren();
         await this.tree.show(data);
@@ -335,17 +338,39 @@ class ArchitectDrawer {
     }
 
     /**
+     * Asks a question, and only one at a time. The texts take a moment, in which a second click would ask again.
+     *
+     * @param {Function} question Opens the dialogue. Its promise is rejected if the answer is no.
+     * @returns {Promise<Boolean>} Whether the answer is yes.
+     */
+    async ask(question) {
+        if (this.asking) {
+            return false;
+        }
+        this.asking = true;
+        try {
+            await question();
+            return true;
+        } catch {
+            return false;
+        } finally {
+            this.asking = false;
+        }
+    }
+
+    /**
      * Undoes the last scaffold after a question.
      *
      * @param {HTMLElement} button The button with the id of the operation.
      */
     async undo(button) {
-        const [title, question, label] = await getStrings(['undo', 'undoconfirm', 'undo'].map((key) => (
-            {key, component: COMPONENT}
-        )));
-        try {
+        const agreed = await this.ask(async() => {
+            const [title, question, label] = await getStrings(['undo', 'undoconfirm', 'undo'].map((key) => (
+                {key, component: COMPONENT}
+            )));
             await saveCancelPromise(title, question, label);
-        } catch {
+        });
+        if (!agreed) {
             return;
         }
         await this.work(button, async() => {

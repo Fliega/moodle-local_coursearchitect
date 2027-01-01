@@ -17,7 +17,7 @@
  * Forms that load a blueprint without AI.
  *
  * @module     local_coursearchitect/blueprint_builder
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  */
@@ -35,7 +35,7 @@ export default class BlueprintBuilder {
      * Prepares the tab.
      *
      * @param {HTMLElement} panel The tab panel.
-     * @param {Object} drawer Course id and the functions show(), work(), say() and fail() of the drawer.
+     * @param {Object} drawer Course id and the functions show(), work(), ask(), say() and fail() of the drawer.
      */
     constructor(panel, drawer) {
         this.drawer = drawer;
@@ -162,14 +162,15 @@ export default class BlueprintBuilder {
      * @param {HTMLElement} button The button with the id and the name of the blueprint.
      */
     async remove(button) {
-        const [title, question] = await getStrings([
-            {key: 'deleteblueprint', component: 'local_coursearchitect'},
-            // The dialogue shows its text as HTML.
-            {key: 'deleteblueprintconfirm', component: 'local_coursearchitect', param: this.escape(button.dataset.name)},
-        ]);
-        try {
+        const agreed = await this.drawer.ask(async() => {
+            const [title, question] = await getStrings([
+                {key: 'deleteblueprint', component: 'local_coursearchitect'},
+                // The dialogue shows its text as HTML.
+                {key: 'deleteblueprintconfirm', component: 'local_coursearchitect', param: this.escape(button.dataset.name)},
+            ]);
             await deleteCancelPromise(title, question);
-        } catch {
+        });
+        if (!agreed) {
             return;
         }
         await this.drawer.work(button, async() => {

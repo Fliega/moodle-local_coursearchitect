@@ -82,18 +82,19 @@ open a course, turn editing on and press *Course Architect*.
 ## Quality
 
 <details>
-<summary>97 unit tests, and a blueprint with 400 activities added and undone. Commercial AI providers were not tried.</summary>
+<summary>106 unit tests, and a blueprint with 400 activities added and undone. Commercial AI providers were not tried.</summary>
 
 <br>
 
-| What | How much (version 1.0.2, Moodle 5.3) |
+| What | How much (version 1.0.3; the rows marked * were measured with 1.0.2) |
 |---|---|
-| Unit tests | 97 tests with 421 checks, PostgreSQL and MariaDB, and on Moodle 4.5 |
-| Browser tests | 10 scenarios with 148 steps in Chrome |
-| Realistic trial | a course with 300 students and a semester of 70 activities |
-| Largest blueprint | 400 activities with 600 questions |
-| At the same time | three blueprints added to one course at the same moment, all complete |
-| AI drafts | outline and one section with a local model (Qwen 2.5, 7B), 17 and 25 seconds |
+| Unit tests | 106 tests with 436 checks, Moodle 4.5 and 5.3, each on PostgreSQL and MariaDB |
+| Browser tests | 14 scenarios with 224 steps in Chrome on Moodle 4.5 and 5.3, with accessibility checks |
+| JavaScript | 22 tests of the scripts of the page with Node, among them slow, silent and refusing servers |
+| Realistic trial * | a course with 300 students and a semester of 70 activities |
+| Largest blueprint * | 400 activities with 600 questions |
+| At the same time * | three blueprints added to one course at the same moment, all complete |
+| AI drafts * | outline and one section with a local model (Qwen 2.5, 7B), 17 and 25 seconds |
 
 The figures do not replace a trial on your own site. The [test plan](docs/TEST_PLAN.md) describes how to repeat the tests.
 

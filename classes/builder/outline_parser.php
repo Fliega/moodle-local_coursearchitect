@@ -18,7 +18,7 @@
  * Parser for syllabus outlines.
  *
  * @package    local_coursearchitect
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  */
@@ -179,7 +179,7 @@ class outline_parser {
         $section = ['name' => $title, 'paragraphs' => [], 'points' => [], 'activities' => []];
         if (\core_text::strlen($title) > 120) {
             // Learning objectives are often written into the same line.
-            $section['name'] = shorten_text($title, 100);
+            $section['name'] = blueprint_io::shorten($title, 100);
             $section['paragraphs'][] = $title;
         }
         $this->sections[] = $section;
