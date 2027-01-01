@@ -18,7 +18,7 @@
  * Tests for the check of blueprints.
  *
  * @package    local_coursearchitect
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  */
@@ -29,7 +29,7 @@ namespace local_coursearchitect\builder;
  * Tests for the check of blueprints.
  *
  * @package    local_coursearchitect
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  * @covers     \local_coursearchitect\builder\blueprint_io
  */
@@ -105,6 +105,47 @@ final class blueprint_io_test extends \advanced_testcase {
             display_size(blueprint_io::MAXBYTES)
         ));
         (new blueprint_io())->decode(str_repeat(' ', blueprint_io::MAXBYTES + 1));
+    }
+
+    /**
+     * Names keep everything behind a "less than" sign, whatever follows it. Complete tags are removed.
+     *
+     * @dataProvider name_provider
+     * @param string $name The name.
+     * @param string $expected What is left of it.
+     */
+    public function test_names(string $name, string $expected): void {
+        $this->assertSame($expected, blueprint_io::line($name));
+    }
+
+    /**
+     * Provides names.
+     *
+     * @return array[]
+     */
+    public static function name_provider(): array {
+        return [
+            'number' => ['Reject if p<0.05', 'Reject if p< 0.05'],
+            'letter' => ['Why a<b matters', 'Why a< b matters'],
+            'letter, and a tag behind it' => ['Why a<b <em>matters</em>', 'Why a< b matters'],
+            'tags' => ['<b>Week</b> 1', 'Week 1'],
+            'script' => ['Cells<script>alert(1)</script>', 'Cellsalert(1)'],
+            'ampersand' => ['A & B', 'A & B'],
+        ];
+    }
+
+    /**
+     * A question without a name gets the start of its text, also behind a "less than" sign.
+     */
+    public function test_question_name_from_text(): void {
+        $question = [
+            'type' => 'shortanswer',
+            'text' => '<p>What does p&lt;0.05 mean when the sample is small and nobody has checked the assumptions of it?</p>',
+            'answers' => ['a'],
+        ];
+        $name = $this->activity(['type' => 'quiz', 'questions' => [$question]])['questions'][0]['name'];
+        $this->assertStringStartsWith('What does p< 0.05 mean when the sample is small', $name);
+        $this->assertLessThanOrEqual(85, \core_text::strlen($name));
     }
 
     /**

@@ -18,7 +18,7 @@
  * Tests for saved blueprints, targets and the export.
  *
  * @package    local_coursearchitect
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  */
@@ -29,7 +29,7 @@ namespace local_coursearchitect\builder;
  * Tests for saved blueprints, targets and the export.
  *
  * @package    local_coursearchitect
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  * @covers     \local_coursearchitect\builder\library
  * @covers     \local_coursearchitect\builder\course_exporter

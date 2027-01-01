@@ -18,7 +18,7 @@
  * Drafts from the AI subsystem.
  *
  * @package    local_coursearchitect
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  */
@@ -415,7 +415,7 @@ class syllabus_parser {
             $html = html_entity_decode($html, ENT_QUOTES | ENT_HTML5);
         }
         // Remove attributes as well, then demote a page title: the page already has one.
-        $html = strip_tags(preg_replace('/<(?![a-z\/!?])/i', '&lt;', $html), self::ALLOWEDTAGS . '<h1>');
+        $html = strip_tags(preg_replace(blueprint_io::LONEBRACKET, '&lt;', $html), self::ALLOWEDTAGS . '<h1>');
         $html = preg_replace('/<([a-z][a-z0-9]*)\s[^>]*?(\/?)>/i', '<$1$2>', $html);
         return preg_replace('/<(\/?)h1>/i', '<$1h2>', $html);
     }

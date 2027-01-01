@@ -18,7 +18,7 @@
  * Tests for text outlines and patterns.
  *
  * @package    local_coursearchitect
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  */
@@ -29,7 +29,7 @@ namespace local_coursearchitect\builder;
  * Tests for text outlines and patterns.
  *
  * @package    local_coursearchitect
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  * @covers     \local_coursearchitect\builder\outline_parser
  * @covers     \local_coursearchitect\builder\patterns
@@ -102,6 +102,19 @@ final class outline_parser_test extends \advanced_testcase {
         $this->assertSame('<p>Use two &lt;b&gt;sources&lt;/b&gt;</p>', $section['activities'][0]['intro']);
         $this->assertCount(4, $section['activities'][0]['rubric']['criteria']);
         $this->assertCount(4, $section['activities'][0]['rubric']['criteria'][0]['levels']);
+    }
+
+    /**
+     * A long title is shortened for the name of the section, and is complete in its summary.
+     */
+    public function test_long_title(): void {
+        $title = 'Week 3: Students can explain why p<0.05 is no proof, name three common mistakes, and choose a fitting '
+            . 'sample size for a study of their own';
+        $section = (new outline_parser())->parse($title)['sections'][0];
+        $this->assertStringStartsWith('Week 3: Students can explain why p<0.05 is no proof, name three', $section['name']);
+        $this->assertStringEndsWith('...', $section['name']);
+        $this->assertLessThanOrEqual(100, \core_text::strlen($section['name']));
+        $this->assertStringContainsString(s($title), $section['summary']);
     }
 
     /**

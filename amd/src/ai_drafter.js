@@ -17,7 +17,7 @@
  * Requests an outline first and then the content of each section.
  *
  * @module     local_coursearchitect/ai_drafter
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  */
@@ -33,7 +33,7 @@ export default class AiDrafter {
      * Prepares the tab.
      *
      * @param {HTMLElement} panel The tab panel.
-     * @param {Object} drawer Course id, context id and the functions show(), tree, say() and fail() of the drawer.
+     * @param {Object} drawer Course id, context id and the functions show(), tree, work(), say() and fail() of the drawer.
      */
     constructor(panel, drawer) {
         this.panel = panel;
@@ -41,26 +41,27 @@ export default class AiDrafter {
         this.form = panel.querySelector('[data-form="ai"]');
         this.request = null;
         this.run = 0;
+        // Sections that are being drafted, and the position of the current one.
+        this.indexes = null;
+        this.position = 0;
         this.form?.addEventListener('submit', (event) => {
             event.preventDefault();
             this.start();
         });
         panel.querySelector('[data-action="lca-stop"]')?.addEventListener('click', () => this.stop());
-        panel.querySelector('[data-action="lca-policy"]')?.addEventListener('click', () => this.accept());
+        panel.querySelector('[data-action="lca-policy"]')?.addEventListener('click', (event) => (
+            drawer.work(event.currentTarget, () => this.accept())
+        ));
     }
 
     /**
      * Accepts the AI policy and shows the form.
      */
     async accept() {
-        try {
-            await acceptPolicy(this.drawer.contextid);
-            this.panel.querySelector('[data-region="lca-policy"]').remove();
-            this.form.hidden = false;
-            this.form.elements.syllabus.focus();
-        } catch (error) {
-            this.drawer.fail(error);
-        }
+        await acceptPolicy(this.drawer.contextid);
+        this.panel.querySelector('[data-region="lca-policy"]').remove();
+        this.form.hidden = false;
+        this.form.elements.syllabus.focus();
     }
 
     /**
@@ -80,24 +81,36 @@ export default class AiDrafter {
             artefacts,
             questions: Number(this.form.elements.questions.value) || 5,
         };
-        const run = ++this.run;
-        this.busy(true);
-        this.progress(0, await getString('draftingoutline', 'local_coursearchitect'));
-        try {
+        await this.work(async(run) => {
+            this.progress(0, await getString('draftingoutline', 'local_coursearchitect'));
             const outline = await generateDraft(this.request);
             if (run !== this.run) {
                 return;
             }
             await this.drawer.show(outline, 'ai');
-            if (artefacts.length) {
+            if (artefacts.length && run === this.run) {
                 await this.sections(run, outline.blueprint.sections.map((section, i) => i));
             }
+        });
+    }
+
+    /**
+     * Writes a draft with locked buttons and shows its error.
+     *
+     * @param {Function} action What is done. It gets the number of the run.
+     */
+    async work(action) {
+        const run = ++this.run;
+        this.busy(true);
+        try {
+            await action(run);
         } catch (error) {
             if (run === this.run) {
                 this.drawer.fail(error);
             }
         }
         if (run === this.run) {
+            this.indexes = null;
             this.busy(false);
         }
     }
@@ -110,9 +123,14 @@ export default class AiDrafter {
      */
     async sections(run, indexes) {
         const tree = this.drawer.tree;
-        let failed = 0;
+        this.indexes = indexes;
+        // The list can grow meanwhile, see retry().
         for (const [done, index] of indexes.entries()) {
+            this.position = done;
             const text = await getString('draftingsection', 'local_coursearchitect', {number: done + 1, total: indexes.length});
+            if (run !== this.run) {
+                return;
+            }
             this.progress(100 * (done + 1) / (indexes.length + 1), text);
             let result = null;
             let reason = null;
@@ -120,7 +138,6 @@ export default class AiDrafter {
                 result = await generateDraft({...this.request, section: JSON.stringify(tree.blueprint.sections[index])});
             } catch (error) {
                 reason = error;
-                failed++;
             }
             if (run !== this.run) {
                 return;
@@ -128,23 +145,39 @@ export default class AiDrafter {
             await tree.updateSection(index, result?.blueprint.sections[0] ?? null, result?.warnings);
             if (['error_ailimit', 'error_aiunavailable', 'error_aipolicy'].includes(reason?.errorcode)) {
                 // The next section would fail for the same reason.
+                this.indexes = null;
                 this.drawer.fail(reason);
                 return;
             }
         }
-        this.drawer.say(await getString(failed ? 'draftincomplete' : 'draftready', 'local_coursearchitect'));
+        this.indexes = null;
+        this.drawer.say(await getString(tree.failed.size ? 'draftincomplete' : 'draftready', 'local_coursearchitect'));
     }
 
     /**
-     * Drafts one section again.
+     * Drafts one section again. While other sections are being drafted, it is added to them.
      *
-     * @param {Number} index The section.
+     * @param {HTMLElement} button The button with the number of the section.
      */
-    async retry(index) {
-        const run = ++this.run;
-        this.busy(true);
-        await this.sections(run, [index]);
-        if (run === this.run) {
+    async retry(button) {
+        const index = Number(button.dataset.index);
+        button.disabled = true;
+        if (this.indexes) {
+            if (!this.indexes.includes(index, this.position + 1)) {
+                this.indexes.push(index);
+            }
+        } else if (!this.drawer.drafting) {
+            await this.work((run) => this.sections(run, [index]));
+        }
+    }
+
+    /**
+     * Ends a running draft because another blueprint takes its place.
+     */
+    cancel() {
+        if (this.drawer.drafting) {
+            this.run++;
+            this.indexes = null;
             this.busy(false);
         }
     }
@@ -153,8 +186,7 @@ export default class AiDrafter {
      * Stops after the current request. Its answer is ignored.
      */
     async stop() {
-        this.run++;
-        this.busy(false);
+        this.cancel();
         this.drawer.say(await getString('draftstopped', 'local_coursearchitect'));
     }
 

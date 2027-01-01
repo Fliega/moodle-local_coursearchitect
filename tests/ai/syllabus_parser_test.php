@@ -18,7 +18,7 @@
  * Tests for AI drafts.
  *
  * @package    local_coursearchitect
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  */
@@ -33,7 +33,7 @@ use local_coursearchitect\builder\blueprint_io;
  * Tests for AI drafts.
  *
  * @package    local_coursearchitect
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  * @covers     \local_coursearchitect\ai\syllabus_parser
  * @covers     \local_coursearchitect\ai\availability
@@ -111,6 +111,22 @@ final class syllabus_parser_test extends \advanced_testcase {
         $this->assertSame(1, substr_count($this->prompts[0], '</syllabus>'));
         $log = $DB->get_record('local_coursearchitect_logs', ['actiontype' => 'aidraft']);
         $this->assertStringNotContainsString('genes', $log->summaryjson);
+    }
+
+    /**
+     * A comparison in a text is no tag, so the sentences behind it stay.
+     */
+    public function test_comparison_in_text(): void {
+        $course = $this->course();
+        $this->mock_answer(json_encode(['activities' => [
+            ['type' => 'page', 'content' => '<p>If a<b then swap them.</p><p>Repeat <strong>twice</strong>.</p>'],
+        ]]));
+        $section = (new blueprint_io())->normalise(['sections' => [['name' => 'Sorting']]])['sections'][0];
+        $draft = (new syllabus_parser($course))->section('Sorting', ['page'], $section, 1)['sections'][0];
+        $this->assertSame(
+            '<p>If a&lt;b then swap them.</p><p>Repeat <strong>twice</strong>.</p>',
+            $draft['activities'][0]['content']
+        );
     }
 
     /**

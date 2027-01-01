@@ -33,6 +33,13 @@ vendor/bin/phpunit --testsuite local_coursearchitect_testsuite
 php admin/tool/behat/cli/run.php --tags=@local_coursearchitect
 ```
 
+The tests of the JavaScript need only Node 22.15 or newer, no Moodle and no other package. From the folder of the plugin, in a clone
+of the repository:
+
+```bash
+node --test 'tests/js/*.test.mjs'
+```
+
 The [test plan](docs/TEST_PLAN.md) has the test data and the cases to go through by hand. A fixed fault adds or changes a
 case there.
 

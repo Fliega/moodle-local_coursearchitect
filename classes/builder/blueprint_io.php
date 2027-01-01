@@ -18,7 +18,7 @@
  * Reading, checking and writing of blueprints.
  *
  * @package    local_coursearchitect
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  */
@@ -58,6 +58,9 @@ class blueprint_io {
 
     /** @var int Most characters in one HTML text. */
     public const MAXHTML = 100000;
+
+    /** @var string Pattern for a "<" that starts no complete tag, as in "n<30" or "a<b". strip_tags() drops the text behind it. */
+    public const LONEBRACKET = '~<(?!/?[a-z][^<>]*>|!--)~i';
 
     /** @var string[] Notes for the person who loaded the blueprint. */
     private array $warnings = [];
@@ -169,10 +172,25 @@ class blueprint_io {
      */
     public static function line(mixed $value, int $max = 255): string {
         $text = self::plain($value, $max * 4);
-        // A lone "<" would make strip_tags() drop the rest of a name such as "n<30".
-        $text = preg_replace('/<(?![a-z\/!?])/i', '< ', $text);
+        $text = preg_replace(self::LONEBRACKET, '< ', $text);
         $text = trim(preg_replace('/\s+/u', ' ', clean_param($text, PARAM_TEXT)));
         return trim(\core_text::substr($text, 0, $max));
+    }
+
+    /**
+     * Shortens a plain text at the end of a word. The function of Moodle expects HTML and drops a "<".
+     *
+     * @param string $text The text.
+     * @param int $max Most characters, with the dots at the end.
+     * @return string
+     */
+    public static function shorten(string $text, int $max): string {
+        if (\core_text::strlen($text) <= $max) {
+            return $text;
+        }
+        $start = \core_text::substr($text, 0, $max - 3);
+        $space = \core_text::strrpos($start, ' ');
+        return rtrim($space ? \core_text::substr($start, 0, $space) : $start) . '...';
     }
 
     /**
@@ -402,7 +420,7 @@ class blueprint_io {
         $bloom = $bloom === 'Analyse' ? 'Analyze' : $bloom;
         return [
             'type' => $type,
-            'name' => $name !== '' ? $name : self::line(shorten_text(html_to_text($text, 0), 80)),
+            'name' => $name !== '' ? $name : self::line(self::shorten(trim(html_to_text($text, 0)), 80)),
             'text' => $text,
             'bloom' => in_array($bloom, self::BLOOM, true) ? $bloom : '',
             'feedback' => self::plain($data['feedback'] ?? '', 2000),

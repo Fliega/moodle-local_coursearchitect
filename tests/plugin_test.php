@@ -18,7 +18,7 @@
  * Tests for the page output, clean-up and reports.
  *
  * @package    local_coursearchitect
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  */
@@ -36,7 +36,7 @@ use local_coursearchitect\task\cleanup_logs;
  * Tests for the page output, clean-up and reports.
  *
  * @package    local_coursearchitect
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  * @covers     \local_coursearchitect\hook\output_callbacks
  * @covers     \local_coursearchitect\output\drawer

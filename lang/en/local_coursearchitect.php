@@ -18,7 +18,7 @@
  * Language strings.
  *
  * @package    local_coursearchitect
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  */
@@ -77,6 +77,7 @@ $string['error_blueprintmissing'] = 'This blueprint does not exist, or you may n
 $string['error_blueprintsize'] = 'The blueprint is larger than {$a}.';
 $string['error_blueprintversion'] = 'This blueprint was made with a newer version of Course Architect. Update the plugin first.';
 $string['error_choosepattern'] = 'Choose a course pattern first.';
+$string['error_connection'] = 'The server did not answer. Check your connection and try again. Your entries are still here.';
 $string['error_filesize'] = 'The file is too large.';
 $string['error_format'] = 'The format of this course does not use sections.';
 $string['error_librarylimit'] = 'You can save up to {$a} blueprints. Delete one first.';

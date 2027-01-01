@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.3 (2027-01-01)
+
+- Another blueprint opened while an AI draft is being written is no longer changed by that draft. The draft ends instead.
+- *Try again* for a failed section no longer stops the draft of the other sections. It is drafted after them.
+- The health check of a very large course may take as long as the server needs. The page gave up after two minutes.
+- When the server cannot be reached or does not answer, the drawer says so and the button works again.
+- Messages with the name of an activity such as "Mean & median" are readable. Before, they had "&amp;" in them.
+- Texts behind a sign as in "a<b" or "p<0.05" are no longer cut off in names, long titles of an outline, and pages drafted by
+  the AI service.
+- Two quick clicks on *Undo*, *Delete* or the button for the AI policy no longer open two questions or show an error.
+
 ## 1.0.2 (2026-12-26)
 
 - Teachers on a slow connection no longer add everything twice. The button *Scaffold Selected into Course* could be

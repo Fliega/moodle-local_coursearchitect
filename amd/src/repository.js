@@ -17,24 +17,50 @@
  * Calls to the web services of the plugin.
  *
  * @module     local_coursearchitect/repository
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  */
 
 import {call as fetchMany} from 'core/ajax';
+import {getString} from 'core/str';
+
+/** Time to wait for an answer in milliseconds. Adding, undoing and drafting may take as long as the server allows. */
+const SHORT = 2 * 60 * 1000;
+const LONG = 15 * 60 * 1000;
 
 /**
  * Calls a web service.
  *
  * @param {String} name Name of the function without the component.
  * @param {Object} args The parameters.
- * @param {Number} timeout Time to wait in milliseconds, 0 for no limit.
+ * @param {Number} timeout Time to wait in milliseconds.
  * @returns {Promise}
  */
-const request = (name, args, timeout = 0) => Promise.resolve(
+const request = (name, args, timeout = SHORT) => explained(
     fetchMany([{methodname: `local_coursearchitect_${name}`, args}], true, true, false, timeout)[0]
 );
+
+/**
+ * Waits for an answer and gives errors a message in plain text.
+ *
+ * Moodle sends the message of an exception as HTML, so "A & B" arrives as "A &amp; B". Without an answer it gives an empty or a
+ * technical text, which is replaced.
+ *
+ * @param {Promise} answer The answer.
+ * @returns {Promise}
+ */
+const explained = async(answer) => {
+    try {
+        return await answer;
+    } catch (error) {
+        if (error?.errorcode) {
+            const message = new DOMParser().parseFromString(error.message ?? error.error ?? '', 'text/html').body.textContent;
+            throw Object.assign(new Error(message), {errorcode: error.errorcode});
+        }
+        throw new Error(await getString('error_connection', 'local_coursearchitect'));
+    }
+};
 
 /**
  * Turns the answer of a web service that returns a blueprint into objects.
@@ -67,7 +93,7 @@ export const exportCourse = async(courseid, texts) => parse(await request('expor
  * @param {Object} args The parameters of the web service.
  * @returns {Promise<Object>}
  */
-export const generateDraft = async(args) => parse(await request('generate_draft', args));
+export const generateDraft = async(args) => parse(await request('generate_draft', args, LONG));
 
 /**
  * Creates the selected items.
@@ -75,7 +101,7 @@ export const generateDraft = async(args) => parse(await request('generate_draft'
  * @param {Object} args The parameters of the web service.
  * @returns {Promise<Object>}
  */
-export const scaffoldItems = (args) => request('scaffold_items', args);
+export const scaffoldItems = (args) => request('scaffold_items', args, LONG);
 
 /**
  * Undoes the last scaffold.
@@ -84,7 +110,7 @@ export const scaffoldItems = (args) => request('scaffold_items', args);
  * @param {Number} logid The operation.
  * @returns {Promise<Object>}
  */
-export const undoScaffold = (courseid, logid) => request('undo_scaffold', {courseid, logid});
+export const undoScaffold = (courseid, logid) => request('undo_scaffold', {courseid, logid}, LONG);
 
 /**
  * Runs the audit.
@@ -92,7 +118,7 @@ export const undoScaffold = (courseid, logid) => request('undo_scaffold', {cours
  * @param {Number} courseid The course.
  * @returns {Promise<Object>}
  */
-export const runAudit = (courseid) => request('run_audit', {courseid});
+export const runAudit = (courseid) => request('run_audit', {courseid}, LONG);
 
 /**
  * Lists saved blueprints.
@@ -125,6 +151,6 @@ export const deleteBlueprint = (courseid, id) => request('delete_blueprint', {co
  * @param {Number} contextid The context in which it was shown.
  * @returns {Promise<Object>}
  */
-export const acceptPolicy = (contextid) => Promise.resolve(
-    fetchMany([{methodname: 'core_ai_set_policy_status', args: {contextid}}])[0]
+export const acceptPolicy = (contextid) => explained(
+    fetchMany([{methodname: 'core_ai_set_policy_status', args: {contextid}}], true, true, false, SHORT)[0]
 );
