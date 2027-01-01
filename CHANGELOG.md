@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4 (2027-01-01)
+
+- Every template and stylesheet names its copyright holder and licence, as Moodle asks for. Nothing changes in use.
+
 ## 1.0.3 (2027-01-01)
 
 - Another blueprint opened while an AI draft is being written is no longer changed by that draft. The draft ends instead.

@@ -1,3 +1,9 @@
+/**
+ * @package    local_coursearchitect
+ * @copyright  2026 Fliega {@link http://fliega.com}
+ * @license    https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ */
+
 /* Button in the header of the course page. */
 .lca-trigger .icon {
     width: 20px;
