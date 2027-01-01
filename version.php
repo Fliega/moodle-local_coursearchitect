@@ -26,8 +26,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_coursearchitect';
-$plugin->version   = 2027010100;
-$plugin->release   = '1.0.3';
+$plugin->version   = 2027010101;
+$plugin->release   = '1.0.4';
 $plugin->requires  = 2024100700;
 $plugin->supported = [405, 503];
 $plugin->maturity  = MATURITY_STABLE;
